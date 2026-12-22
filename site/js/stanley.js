@@ -423,22 +423,71 @@
     if (img && !img.complete) { img.addEventListener("load", go); img.addEventListener("error", go); setTimeout(go, 2500); }
     else go();
 
-    // The muted reeds loop always plays over the still, whatever the OS motion
+    // The muted loop always plays over the still, whatever the OS motion
     // or data-saver settings. The still stays underneath until the first frame
     // is actually moving, so nothing ever flashes.
     if (!host) return;
-    var v = el("video", { muted: true, autoplay: true, loop: true, playsinline: true, "webkit-playsinline": true, preload: "auto", disablepictureinpicture: true, "aria-hidden": "true", tabindex: "-1", poster: img ? img.currentSrc || img.src : null }, [
-      el("source", { src: "media/hero/reeds.webm", type: "video/webm" }),
-      el("source", { src: "media/hero/reeds.mp4", type: "video/mp4" }),
-    ]);
-    v.muted = true; v.defaultMuted = true;
-    v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+
+    // Two loops, switchable from the top bar (also ?hero=<slug>; the last
+    // choice is remembered). The first is the default and matches the still in
+    // the HTML. `pos` keeps the van in frame when the screen crops the picture.
+    var LOOPS = [
+      { slug: "van-field", label: "Field", pos: "80% 50%" },
+      { slug: "van-forest", label: "Forest", pos: "62% 50%" },
+    ];
+    function findLoop(slug) { return LOOPS.filter(function (l) { return l.slug === slug; })[0]; }
+    var wanted = null;
+    try { wanted = new URLSearchParams(location.search).get("hero") || localStorage.getItem("sva:hero"); } catch (e) { /* storage blocked */ }
+    var current = findLoop(wanted) || LOOPS[0];
+
+    function makeVideo(loop) {
+      var poster = loop === LOOPS[0] && img ? img.currentSrc || img.src : "media/hero/" + loop.slug + ".webp";
+      var nv = el("video", { muted: true, autoplay: true, loop: true, playsinline: true, "webkit-playsinline": true, preload: "auto", disablepictureinpicture: true, "aria-hidden": "true", tabindex: "-1", poster: poster, style: "object-position:" + loop.pos }, [
+        el("source", { src: "media/hero/" + loop.slug + ".webm", type: "video/webm" }),
+        el("source", { src: "media/hero/" + loop.slug + ".mp4", type: "video/mp4" }),
+      ]);
+      nv.muted = true; nv.defaultMuted = true;
+      return nv;
+    }
+    var v = makeVideo(current);
+    v.addEventListener("playing", function () { this.classList.add("is-playing"); });
     var inView = true;
     function tryPlay() {
       if (!inView || !v.paused) return;
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     }
+
+    // Swap in another loop: the new one fades in over the old, which is then removed.
+    function switchTo(loop) {
+      if (loop === current) return;
+      current = loop;
+      try { localStorage.setItem("sva:hero", loop.slug); } catch (e) { /* storage blocked */ }
+      $$("button", picker).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-slug") === loop.slug ? "true" : "false"); });
+      // Drop any loop that was picked but never got to play.
+      $$("video", host).forEach(function (o) { if (!o.classList.contains("is-playing")) o.remove(); });
+      var nv = makeVideo(loop);
+      nv.classList.add("is-swapping");
+      nv.addEventListener("playing", function () {
+        if (nv !== v) return;
+        nv.classList.add("is-playing");
+        setTimeout(function () {
+          $$("video", host).forEach(function (o) { if (o !== v) { o.pause(); o.remove(); } });
+        }, 1300);
+      });
+      v = nv;
+      host.appendChild(nv);
+      nv.addEventListener("canplay", tryPlay);
+      tryPlay();
+    }
+    var picker = el("div", { class: "hero-picker", role: "group", "aria-label": "Choose the opening scene" },
+      LOOPS.map(function (loop) {
+        var b = el("button", { type: "button", "data-slug": loop.slug, "aria-pressed": loop === current ? "true" : "false", text: loop.label });
+        b.addEventListener("click", function () { switchTo(loop); });
+        return b;
+      }));
+    var slot = $("[data-topbar-right]");
+    if (slot) slot.insertBefore(picker, slot.firstChild);
     // Some browsers (iOS Low Power Mode, strict autoplay settings) refuse to
     // start a video until the visitor touches the page: try again on the first
     // interaction of any kind.

@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/Archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif"
-        imagesrcset="media/stills/hero-reeds-640.avif 640w, media/stills/hero-reeds-1280.avif 1280w, media/stills/hero-reeds-1920.avif 1920w, media/stills/hero-reeds-2560.avif 2560w"
+        imagesrcset="media/stills/hero-field-640.avif 640w, media/stills/hero-field-1280.avif 1280w, media/stills/hero-field-1920.avif 1920w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/stanley.css">
   <script>document.documentElement.classList.add("js");</script>
@@ -74,7 +74,13 @@
       <span class="topbar-name">Cristian Gabriel</span>
       <span class="topbar-hint">More of my work</span>
     </a>
-    <a class="topbar-yt" href="https://www.youtube.com/@stanley_van_adventures" target="_blank" rel="noopener" data-out="youtube">YouTube<span class="sr"> (opens in a new tab)</span></a>
+    <div class="topbar-right" data-topbar-right>
+      <nav class="topbar-links" aria-label="Elsewhere">
+        <a href="https://www.youtube.com/@stanley_van_adventures" target="_blank" rel="noopener" data-out="youtube" data-tip="YouTube" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="fill"/></svg></a>
+        <a href="https://www.instagram.com/stanthevancamper/" target="_blank" rel="noopener" data-out="instagram" data-tip="Instagram" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.9" class="fill"/></svg></a>
+        <a href="mailto:contact@stanleyvanadventures.com" data-out="email" data-tip="contact@stanleyvanadventures.com" aria-label="Email contact@stanleyvanadventures.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -82,10 +88,10 @@
     <section class="opening" aria-labelledby="title" data-opening>
       <div class="opening-media" data-hero-media>
         <picture>
-          <source type="image/avif" srcset="media/stills/hero-reeds-640.avif 640w, media/stills/hero-reeds-1280.avif 1280w, media/stills/hero-reeds-1920.avif 1920w, media/stills/hero-reeds-2560.avif 2560w" sizes="100vw">
-          <source type="image/webp" srcset="media/stills/hero-reeds-640.webp 640w, media/stills/hero-reeds-1280.webp 1280w, media/stills/hero-reeds-1920.webp 1920w, media/stills/hero-reeds-2560.webp 2560w" sizes="100vw">
-          <img src="media/stills/hero-reeds-1920.webp" width="3840" height="2160" fetchpriority="high" decoding="async"
-               alt="Reeds standing in a still lake at dawn, the far shore lost in fog, autumn trees at the left.">
+          <source type="image/avif" srcset="media/stills/hero-field-640.avif 640w, media/stills/hero-field-1280.avif 1280w, media/stills/hero-field-1920.avif 1920w" sizes="100vw">
+          <source type="image/webp" srcset="media/stills/hero-field-640.webp 640w, media/stills/hero-field-1280.webp 1280w, media/stills/hero-field-1920.webp 1920w" sizes="100vw">
+          <img src="media/stills/hero-field-1920.webp" width="1920" height="1080" fetchpriority="high" decoding="async"
+               alt="The back of the turquoise van with a bicycle on its rack, tail light glowing, a grassy plain and low mountains under heavy cloud.">
         </picture>
       </div>
       <div class="opening-text">
@@ -108,8 +114,8 @@
         <div class="intro-text reveal">
           <h2 id="intro-title" class="sr">About the project</h2>
           <p class="lede">Stan is a 1993 Volkswagen&nbsp;T4 campervan, and Stanley Van Adventures is the little film project that grew out of driving him around Eastern Europe.</p>
-          <p>Most of what I film is pretty ordinary: getting somewhere, setting up camp, fishing, cooking, waiting for the rain to stop. I like how those moments look when you slow down and actually pay attention to them, so that's what I try to catch on camera.</p>
-          <p>I do all of it myself. I film, record the sound, edit, colour grade and decide what each video should feel like. It takes a while, but honestly that's the part I enjoy most.</p>
+          <p>What I film lives in the quiet in-between: the road there, setting up camp, fishing, cooking over the stove, waiting out the rain. Slow down and give those moments your full attention and they turn out to be the most beautiful part of the trip, so that's what I set out to capture.</p>
+          <p>I film alone or with the help of my partner, then record the sound, edit, colour grade and decide what each video should feel like. It takes a while, but honestly that's the part I enjoy most.</p>
         </div>
         <figure class="intro-figure reveal-image" data-slot="intro"></figure>
       </div>

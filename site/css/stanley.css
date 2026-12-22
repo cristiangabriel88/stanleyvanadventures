@@ -130,6 +130,27 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .topbar-home:hover .topbar-hint, .topbar-home:focus-visible .topbar-hint { opacity: 1; transform: none; }
 .topbar-yt { opacity: 0.85; transition: opacity 0.5s var(--slow); }
 .topbar-yt:hover { opacity: 1; }
+.topbar-links { display: flex; gap: 6px; margin-right: -9px; }
+.topbar-links a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; color: inherit; }
+.topbar-links svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.8; transition: opacity 0.5s var(--slow); }
+.topbar-links svg .fill { fill: currentColor; stroke: none; }
+.topbar-links a:hover svg, .topbar-links a:focus-visible svg { opacity: 1; }
+/* Tooltips: the same frosted pill as the hero picker, settling in from above. */
+.topbar-links a::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 6px); left: 50%;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--display); font-size: 12px; letter-spacing: 0.01em; line-height: 1.2;
+  color: var(--fog); background: rgba(13, 18, 15, 0.42);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; transform: translate(-50%, -4px); pointer-events: none;
+  transition: opacity 0.4s var(--slow), transform 0.5s var(--settle);
+}
+.topbar-links a:last-child::after { left: auto; right: 0; transform: translateY(-4px); }
+.topbar-links a:hover::after, .topbar-links a:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.topbar-links a:last-child:hover::after, .topbar-links a:last-child:focus-visible::after { transform: none; }
+.topbar.on-light .topbar-links a::after, .page-doc .topbar-links a::after { color: var(--fog); background: rgba(29, 36, 32, 0.82); }
+@media (hover: none) { .topbar-links a::after { display: none; } }
 
 /* ---------- 1. opening ---------- */
 .opening {
@@ -145,8 +166,30 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .opening-media img, .opening-media video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
+.opening-media img { object-position: 80% 50%; } /* keeps the van in frame, as the field loop does */
 .opening-media video { opacity: 0; transition: opacity 2.4s var(--slow); }
 .opening-media video.is-playing { opacity: 1; }
+.opening-media video.is-swapping { transition-duration: 1.2s; }
+
+/* Field / Forest switch, sitting in the top bar beside the icons. */
+.topbar-right { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); }
+.hero-picker {
+  pointer-events: auto;
+  display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: rgba(13, 18, 15, 0.22);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background-color 0.6s var(--slow);
+}
+.hero-picker button {
+  padding: 6px 13px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font-family: var(--display); font-size: 12px; letter-spacing: 0.01em; line-height: 1.2;
+  color: inherit; opacity: 0.75;
+  transition: background-color 0.4s var(--slow), color 0.4s var(--slow), opacity 0.4s var(--slow);
+}
+.hero-picker button:hover { opacity: 1; }
+.hero-picker button[aria-pressed="true"] { opacity: 1; background: rgba(228, 226, 218, 0.62); color: #0d120f; }
+.topbar.on-light .hero-picker { background: rgba(29, 36, 32, 0.08); }
+.topbar.on-light .hero-picker button[aria-pressed="true"] { background: rgba(29, 36, 32, 0.62); color: var(--fog); }
 /* A low wash of shadow so the title reads over fog; it follows the light, not a decoration. */
 .opening::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -302,7 +345,7 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 /* ---------- 4. still frames ---------- */
 /* A photographer's gallery: one calm grid, capped so frames never outgrow their pixels.
    Rows alternate two wide, then three narrower (6-column grid, 5-frame cycle). */
-.stills { padding-bottom: var(--section-pad); }
+.stills { padding-bottom: calc(var(--section-pad) / 2); }
 .stills .section-head, .exhibition { max-width: calc(1600px + 2 * var(--gutter)); margin-inline: auto; }
 .stills .section-head { padding-top: calc(var(--section-pad) / 2); }
 .exhibition {
@@ -687,6 +730,11 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
   /* ===== phone: a photographer's portfolio in the hand ===== */
 
   .topbar { padding-block: 18px; font-size: 13px; }
+  /* Name, scene switch and icons share one row. */
+  .topbar-right { gap: 6px; }
+  .topbar-links { gap: 0; }
+  .topbar-links a { width: 34px; }
+  .hero-picker button { padding: 5px 9px; font-size: 11.5px; }
 
   /* Opening: a larger, calmer title; the scroll cue moves right, clear of the sound button. */
   .opening-title { font-size: min(8.4vw, 3rem); font-stretch: 118%; line-height: 1.04; }
