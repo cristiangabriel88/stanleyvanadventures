@@ -134,6 +134,9 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .topbar-links a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; color: inherit; }
 .topbar-links svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.8; transition: opacity 0.5s var(--slow); }
 .topbar-links svg .fill { fill: currentColor; stroke: none; }
+/* A soft shadow so the icons hold up over bright fog and sky. */
+.topbar-links svg { filter: drop-shadow(0 0 1px rgba(13, 18, 15, 0.5)) drop-shadow(0 1px 8px rgba(13, 18, 15, 0.55)); }
+.topbar.on-light .topbar-links svg, .page-doc .topbar-links svg { filter: none; }
 .topbar-links a:hover svg, .topbar-links a:focus-visible svg { opacity: 1; }
 /* Tooltips: the same frosted pill as the hero picker, settling in from above. */
 .topbar-links a::after {
@@ -172,10 +175,16 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .opening-media video.is-playing { opacity: 1; }
 .opening-media video.is-swapping { transition-duration: 1.2s; }
 
-/* Field / Forest switch, sitting in the top bar beside the icons. */
-.topbar-right { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); }
+/* Field / Forest switch. It lives in the opening, not the fixed top bar, so it
+   scrolls away with the hero; placed to sit in the top bar's row, left of the icons.
+   --bar-pad / --icons-w / --bar-gap mirror the top bar's padding, icon row width
+   (3 links + gaps, less the -9px margin) and spacing. */
+.opening { --bar-pad: clamp(16px, 2.2vw, 28px); --icons-w: 123px; --bar-gap: clamp(10px, 1.4vw, 18px); }
 .hero-picker {
-  pointer-events: auto;
+  position: absolute; z-index: 1;
+  top: calc(var(--bar-pad) + 20px); right: calc(var(--gutter) + var(--icons-w) + var(--bar-gap));
+  transform: translateY(-50%);
+  color: var(--fog);
   display: flex; gap: 2px; padding: 3px; border-radius: 999px;
   background: rgba(13, 18, 15, 0.22);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -189,8 +198,6 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 }
 .hero-picker button:hover { opacity: 1; }
 .hero-picker button[aria-pressed="true"] { opacity: 1; background: rgba(228, 226, 218, 0.62); color: #0d120f; }
-.topbar.on-light .hero-picker { background: rgba(29, 36, 32, 0.08); }
-.topbar.on-light .hero-picker button[aria-pressed="true"] { background: rgba(29, 36, 32, 0.62); color: var(--fog); }
 /* A low wash of shadow so the title reads over fog; it follows the light, not a decoration. */
 .opening::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -236,36 +243,34 @@ a, button { transition: outline-offset 0.35s var(--settle); }
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
           mask-image: linear-gradient(to bottom, transparent, #000 45%);
 }
+/* One drop: a single unbroken glide to the chevron, then a short rest. */
 .scroll-line::after {
   content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 30%;
   border-radius: 2px;
   background: linear-gradient(to bottom, rgba(228, 226, 218, 0), var(--fog) 70%);
-  transform-origin: 50% 100%;
-  transform: translateY(-100%) scaleY(0.4); opacity: 0;
-  animation: drip 3.4s cubic-bezier(0.55, 0, 0.35, 1) infinite 3s;
+  transform: translateY(-100%); opacity: 0;
+  animation: drip 3.4s linear infinite 3s;
 }
 .scroll-cue::after {
-  content: ""; width: 7px; height: 7px; margin-top: 4px;
-  border-right: 1.75px solid var(--fog); border-bottom: 1.75px solid var(--fog);
-  border-radius: 0 0 2px 0;
-  transform: rotate(45deg); opacity: 0.5;
-  animation: nudge 3.4s var(--settle) infinite 3s;
+  /* Drawn, not a rotated box: even width, tip exactly on the centre axis of the line. */
+  content: ""; flex: none; width: 12px; height: 8px; margin-top: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23e4e2da' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat;
+  opacity: 0.55;
+  /* A soft dip as the drop arrives, resting with it during the pause. */
+  animation: nudge 3.4s ease-in-out infinite 3s;
 }
+/* The position has only two stops (0% and 68%), so the glide is one curve with no
+   change of pace along the way; opacity fades separately. 68–100% is the rest. */
 @keyframes drip {
-  0%       { transform: translateY(-100%) scaleY(0.4); opacity: 0; }
-  12%      { opacity: 1; }
-  52%      { transform: translateY(120%) scaleY(1.35); }
-  68%      { transform: translateY(236%) scaleY(0.55); opacity: 1; }
-  76%, 100% { transform: translateY(240%) scaleY(0.2); opacity: 0; }
+  0%   { transform: translateY(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  12%  { opacity: 1; }
+  54%  { opacity: 1; }
+  68%  { transform: translateY(240%); opacity: 0; }
+  100% { transform: translateY(240%); opacity: 0; }
 }
 @keyframes nudge {
-  0%, 64%  { transform: translateY(0) rotate(45deg); opacity: 0.5; }
-  74%      { transform: translateY(4px) rotate(45deg); opacity: 1; }
-  100%     { transform: translateY(0) rotate(45deg); opacity: 0.5; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-line::after, .scroll-cue::after { animation: none; }
-  .scroll-line::after { opacity: 1; transform: translateY(150%); }
+  0%, 50%, 90%, 100% { transform: translateY(0); opacity: 0.55; }
+  66%                { transform: translateY(3px); opacity: 1; }
 }
 
 .sound-toggle {
@@ -761,7 +766,7 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
 
   .topbar { padding-block: 18px; font-size: 13px; }
   /* Name, scene switch and icons share one row. */
-  .topbar-right { gap: 6px; }
+  .opening { --bar-pad: 18px; --icons-w: 93px; --bar-gap: 6px; }
   .topbar-links { gap: 0; }
   .topbar-links a { width: 34px; }
   .hero-picker button { padding: 5px 9px; font-size: 11.5px; }

@@ -491,8 +491,8 @@
         b.addEventListener("click", function () { switchTo(loop); });
         return b;
       }));
-    var slot = $("[data-topbar-right]");
-    if (slot) slot.insertBefore(picker, slot.firstChild);
+    // In the opening itself, so it scrolls away with the hero (see .hero-picker).
+    $("[data-opening]").appendChild(picker);
     // Some browsers (iOS Low Power Mode, strict autoplay settings) refuse to
     // start a video until the visitor touches the page: try again on the first
     // interaction of any kind.
