@@ -431,20 +431,25 @@
     // Two loops, switchable from the top bar (also ?hero=<slug>; the last
     // choice is remembered). The first is the default and matches the still in
     // the HTML. `pos` keeps the van in frame when the screen crops the picture.
+    // `wide` is an alternative file for screens above the phone breakpoint
+    // (field: stabilised, tighter crop, 1080p with grain); phones keep `slug`.
     var LOOPS = [
-      { slug: "van-field", label: "Field", pos: "80% 50%" },
+      { slug: "van-field", wide: "van-field-v2", widePos: "30% 50%", label: "Field", pos: "80% 50%" },
       { slug: "van-forest", label: "Forest", pos: "62% 50%" },
     ];
+    var isWide = window.matchMedia("(min-width: 701px)").matches;
     function findLoop(slug) { return LOOPS.filter(function (l) { return l.slug === slug; })[0]; }
     var wanted = null;
     try { wanted = new URLSearchParams(location.search).get("hero") || localStorage.getItem("sva:hero"); } catch (e) { /* storage blocked */ }
     var current = findLoop(wanted) || LOOPS[0];
 
     function makeVideo(loop) {
+      var file = isWide && loop.wide ? loop.wide : loop.slug;
+      var pos = isWide && loop.widePos ? loop.widePos : loop.pos;
       var poster = loop === LOOPS[0] && img ? img.currentSrc || img.src : "media/hero/" + loop.slug + ".webp";
-      var nv = el("video", { muted: true, autoplay: true, loop: true, playsinline: true, "webkit-playsinline": true, preload: "auto", disablepictureinpicture: true, "aria-hidden": "true", tabindex: "-1", poster: poster, style: "object-position:" + loop.pos }, [
-        el("source", { src: "media/hero/" + loop.slug + ".webm", type: "video/webm" }),
-        el("source", { src: "media/hero/" + loop.slug + ".mp4", type: "video/mp4" }),
+      var nv = el("video", { muted: true, autoplay: true, loop: true, playsinline: true, "webkit-playsinline": true, preload: "auto", disablepictureinpicture: true, "aria-hidden": "true", tabindex: "-1", poster: poster, style: "object-position:" + pos }, [
+        el("source", { src: "media/hero/" + file + ".webm", type: "video/webm" }),
+        el("source", { src: "media/hero/" + file + ".mp4", type: "video/mp4" }),
       ]);
       nv.muted = true; nv.defaultMuted = true;
       return nv;

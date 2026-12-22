@@ -167,6 +167,7 @@ a, button { transition: outline-offset 0.35s var(--settle); }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
 .opening-media img { object-position: 80% 50%; } /* keeps the van in frame, as the field loop does */
+@media (min-width: 701px) { .opening-media img { object-position: 30% 50%; } } /* matches the wider field loop */
 .opening-media video { opacity: 0; transition: opacity 2.4s var(--slow); }
 .opening-media video.is-playing { opacity: 1; }
 .opening-media video.is-swapping { transition-duration: 1.2s; }
@@ -207,7 +208,7 @@ a, button { transition: outline-offset 0.35s var(--settle); }
   font-stretch: 125%;
   font-weight: 260;
   text-transform: uppercase;
-  font-size: clamp(1.75rem, 6.3vw, 7.4rem);
+  font-size: clamp(1.75rem, 5.3vw, 6.2rem); /* phones: see the 700px block */
   line-height: 0.98;
   letter-spacing: 0.035em;
 }
@@ -224,19 +225,48 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .scroll-cue {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
   width: 44px; height: clamp(56px, 9vh, 90px);
-  display: flex; justify-content: center;
+  display: flex; flex-direction: column; align-items: center;
+  padding-bottom: 14px;
 }
+/* A faint 2px channel that fades in from above; a drop runs down it, stretching as it
+   falls and pooling into the chevron, which gives a small answering nudge. */
 .scroll-line {
-  position: relative; width: 1px; height: 100%; overflow: hidden;
-  background: rgba(228, 226, 218, 0.22);
+  position: relative; flex: 1; width: 2px; overflow: hidden; border-radius: 2px;
+  background: rgba(228, 226, 218, 0.16);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+          mask-image: linear-gradient(to bottom, transparent, #000 45%);
 }
 .scroll-line::after {
-  content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%;
-  background: var(--fog);
-  animation: drip 3.2s var(--slow) infinite 3s;
-  transform: translateY(-100%);
+  content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 30%;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(228, 226, 218, 0), var(--fog) 70%);
+  transform-origin: 50% 100%;
+  transform: translateY(-100%) scaleY(0.4); opacity: 0;
+  animation: drip 3.4s cubic-bezier(0.55, 0, 0.35, 1) infinite 3s;
 }
-@keyframes drip { 0% { transform: translateY(-100%); } 70%, 100% { transform: translateY(260%); } }
+.scroll-cue::after {
+  content: ""; width: 7px; height: 7px; margin-top: 4px;
+  border-right: 1.75px solid var(--fog); border-bottom: 1.75px solid var(--fog);
+  border-radius: 0 0 2px 0;
+  transform: rotate(45deg); opacity: 0.5;
+  animation: nudge 3.4s var(--settle) infinite 3s;
+}
+@keyframes drip {
+  0%       { transform: translateY(-100%) scaleY(0.4); opacity: 0; }
+  12%      { opacity: 1; }
+  52%      { transform: translateY(120%) scaleY(1.35); }
+  68%      { transform: translateY(236%) scaleY(0.55); opacity: 1; }
+  76%, 100% { transform: translateY(240%) scaleY(0.2); opacity: 0; }
+}
+@keyframes nudge {
+  0%, 64%  { transform: translateY(0) rotate(45deg); opacity: 0.5; }
+  74%      { transform: translateY(4px) rotate(45deg); opacity: 1; }
+  100%     { transform: translateY(0) rotate(45deg); opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line::after, .scroll-cue::after { animation: none; }
+  .scroll-line::after { opacity: 1; transform: translateY(150%); }
+}
 
 .sound-toggle {
   position: absolute; right: var(--gutter); bottom: clamp(88px, 13vh, 150px);
