@@ -1,0 +1,15 @@
+{
+  "name": "stanleyvanadventures",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "upload": "node tools/upload.mjs",
+    "icons": "node tools/icons.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/functions": "^7.0.0"
+  }
+}

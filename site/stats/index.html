@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221D">
+  <title>Statistics · Stanley Van Adventures</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="/stats/stats.css">
+</head>
+<body>
+  <form id="login" hidden>
+    <h1>Stanley</h1>
+    <p class="sub">the statistics</p>
+    <label for="key">Passphrase</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button>Open</button>
+    <p id="msg" role="alert"></p>
+    <a class="home" href="/">Back to the site</a>
+  </form>
+  <main id="page" hidden>
+    <header>
+      <h1>Stanley</h1>
+      <p class="sub">the statistics</p>
+    </header>
+    <div id="filters" class="chips" role="group" aria-label="Time range"></div>
+    <div id="body" aria-live="polite"></div>
+    <footer>
+      <label><input id="mine" type="checkbox"> Leave out my own visits on this device</label>
+      <button id="out" type="button">Forget the passphrase here</button>
+      <a href="/">Back to the site</a>
+    </footer>
+  </main>
+  <div id="tip"></div>
+  <script src="/data/collection.js"></script>
+  <script src="/stats/stats.js" defer></script>
+</body>
+</html>

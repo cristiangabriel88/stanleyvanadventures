@@ -1,0 +1,229 @@
+# stanleyvanadventures.com. No build step: Netlify publishes site/ as it is and bundles the two
+# statistics functions in netlify/functions. Deploy by hand (npm run upload, then drag the folder).
+
+[build]
+  publish = "site"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# ---------- one address ----------
+[[redirects]]
+  from = "https://www.stanleyvanadventures.com/*"
+  to = "https://stanleyvanadventures.com/:splat"
+  status = 301
+  force = true
+
+# ---------- bot probes ----------
+# Scanners knock on these thousands of times a month. Each still counts as a request, but the answer is an
+# empty 404 (gone.txt) instead of the full 404 page, so it costs next to no bandwidth.
+# Netlify cannot match "*.php" anywhere, so the common ones are named.
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp-content/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp-includes/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp-json/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wordpress/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/admin/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/administrator/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/phpmyadmin/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/pma/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/cgi-bin/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/vendor/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.git/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.aws/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.vscode/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/backup/*"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp-config.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/wp-signup.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/xmlrpc.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/index.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/config.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/info.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/phpinfo.php"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.env"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.env.local"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.env.production"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.DS_Store"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/server-status"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/backup.zip"
+  to = "/gone.txt"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/backup.sql"
+  to = "/gone.txt"
+  status = 404
+  force = true
+# (404.html is served for every other missing page automatically)
+
+# ---------- headers ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # the hash is the one inline script in index.html: document.documentElement.classList.add("js");
+    # change that line and the hash must be recomputed (README)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+
+# fonts never change under the same name
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# media are named per film and size: a month in the browser saves most repeat traffic
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/icon-*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# the private corner
+[[headers]]
+  for = "/stats/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

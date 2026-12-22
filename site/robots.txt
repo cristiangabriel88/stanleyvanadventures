@@ -1,0 +1,31 @@
+# stanleyvanadventures.com
+# Search engines are welcome everywhere except the private corner.
+User-agent: *
+Disallow: /stats/
+Disallow: /api/
+
+# AI training and scraping crawlers: no thanks.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: ImagesiftBot
+User-agent: cohere-ai
+User-agent: Timpibot
+User-agent: YouBot
+Disallow: /
+
+Sitemap: https://stanleyvanadventures.com/sitemap.xml

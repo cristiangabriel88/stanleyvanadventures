@@ -1,0 +1,14 @@
+{
+  "name": "Stanley Van Adventures",
+  "short_name": "Stanley",
+  "description": "Quiet films recorded from a 1993 Volkswagen T4 campervan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#18221D",
+  "theme_color": "#18221D",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

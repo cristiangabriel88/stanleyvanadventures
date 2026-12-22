@@ -1,60 +1,109 @@
-# Stanley Van Adventures page
+# stanleyvanadventures.com
 
-`/stanley/` is a standalone page with no build step: plain HTML, CSS and JS. Everything it
-shows comes from one config file, so new films, frames, grades and recordings
-need no layout changes.
+The official site of the Stanley Van Adventures YouTube channel. Plain HTML, CSS and JS with
+no build step, hosted on Netlify (free plan), plus two tiny functions for private,
+cookieless visit statistics.
 
 ```
-stanley/
-  index.html            text, hero image, dialogs, SEO and JSON-LD
-  css/stanley.css
-  js/stanley.js          renders the collections; cinema, viewer, comparison, sound player
+site/                    everything that is served (Netlify's publish folder)
+  index.html             the page: text, hero, dialogs, SEO, JSON-LD
+  404.html               "This road doesn't go anywhere." (served for any missing page)
+  privacy/               privacy page (GDPR)
+  stats/                 the private statistics page (passphrase)
+  css/ js/ fonts/        stanley.css, stanley.js (the page), hit.js (the statistics beacon)
   data/collection.js     THE CONFIG: films, stills, grades, sounds, kit (edit this)
   data/media.js          generated: image sizes, colours, waveform peaks (do not edit)
-  media/                 generated: optimised AVIF/WebP, sounds, hero loop, og.jpg
-  fonts/                 Archivo + Source Serif 4, self-hosted woff2
-stanley-src/             full-quality masters (gitignored, keep a backup)
-scripts/stanley-media.js the pipeline: stanley-src/ -> stanley/media/ + data/media.js
+  media/                 generated: optimised AVIF/WebP, hero loop, og.jpg
+  favicon.ico, icon-*.png, apple-touch-icon.png, site.webmanifest
+  robots.txt, sitemap.xml, .well-known/security.txt, gone.txt
+netlify/functions/       hit.mts (receives visits), stats.mts (serves the totals)
+netlify/lib/shape.mts    shared cleaning and adding up
+netlify.toml             redirects, bot-probe blocking, security and cache headers
+tools/upload.mjs         makes the folder to drag into Netlify
+tools/icons.mjs          channel avatar -> favicon set (needs ffmpeg)
+src-assets/avatar.jpg    the YouTube channel avatar, 900 px master for the icons
 ```
+
+## Deploying (by hand, on purpose)
+
+Every production deploy costs credits on the free plan, so deploys are manual:
+
+1. `npm install` (once)
+2. `npm run upload`
+3. Drag the `netlify-upload` folder onto the project's **Deploys** page in Netlify.
+   (Dragging `site/` alone would leave the statistics functions out.)
+
+Batch your changes: one upload per session of edits.
+
+### First-time setup in Netlify
+
+- **Domain:** add `stanleyvanadventures.com` and `www.stanleyvanadventures.com` under
+  Domain management, using Netlify DNS. HTTPS is automatic. `www` redirects to the bare domain
+  (`netlify.toml`).
+- **Statistics passphrase:** Site configuration → Environment variables → add `STATS_KEY` with a
+  long passphrase (scope: Functions). Redeploy once afterwards.
+- **Email for contact@:** Netlify doesn't do email. Use free forwarding such as ImprovMX:
+  sign up, then add its two MX records and the SPF TXT record it gives you in Netlify DNS.
+  Also add a DMARC record (`_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:contact@stanleyvanadventures.com`)
+  so nobody can spoof the domain.
+
+## Statistics
+
+Open `/stats/` and enter the passphrase. Tick **Leave out my own visits on this device** on every
+phone and computer you use, so your own visits don't count.
+
+- `site/js/hit.js` keeps one page view in memory and sends it once as the visitor leaves
+  (`sendBeacon` to `/api/hit`). No cookies, no storage, no third parties. Bots that don't run
+  JavaScript never trigger it, and the function also drops crawlers by user agent.
+- `hit.mts` adds the country, browser and OS family, and a visitor hash made with a random salt
+  that is replaced daily (`salt/<day>` in Netlify Blobs, deleted the next day). IPs and user agents are never stored.
+- `stats.mts` folds single visits older than yesterday into one total per day (`d/<day>`) and
+  deletes them, so storage stays small and nothing personal outlives two days.
+- Cost: one function call per real page view, plus a few per look at the statistics.
+
+Tag links you share so they show up under **Campaigns**, e.g.
+`https://stanleyvanadventures.com/?utm_source=youtube&utm_medium=description&utm_campaign=foggy-lake`
+(or simply `?ref=instagram`).
+
+Testing locally: `STATS_KEY=test npx netlify-cli dev`, open http://localhost:8888, and use `test` on `/stats/`.
+
+## Bots and credits
+
+Scanners constantly probe for `/wp-admin`, `/xmlrpc.php`, `/.env` and the like. `netlify.toml`
+answers the common ones with an empty 404 (`gone.txt`, 1 byte) instead of the 404 page. Netlify
+still counts each request; it just costs almost no bandwidth. Long cache headers on `/fonts` and
+`/media` cut repeat traffic too.
+
+To stop probes before they reach Netlify at all (zero credits), the domain would need to go
+through Cloudflare's free plan with a WAF rule blocking those paths. Worth doing if the
+Netlify usage page ever shows request counts climbing.
 
 ## Adding things
 
-1. Put the master file in `stanley-src/` (see below).
-2. Run `npm run stanley-media`. It only rebuilds what changed; add `-- --force` to
-   rebuild everything.
-3. Add an entry to `stanley/data/collection.js`. The comment at the top explains each
-   field.
+Media is prepared by the pipeline script in the portfolio repo (`scripts/stanley-media.js`, run
+with `npm run stanley-media` there), which writes `media/` and `data/media.js`. Copy the results
+into `site/`. Then add an entry to `site/data/collection.js`; the comment at its top explains each field.
 
 | What | Master file | Notes |
 |---|---|---|
 | Film cover | `stanley-src/films/<videoId>.jpg` | YouTube `maxresdefault.jpg`; letterbox bars are trimmed automatically |
 | Still frame | `stanley-src/stills/<slug>.jpg` | A full-resolution export of a real frame. Record the second (`t`) it comes from: the caption links to that moment |
-| Colour grade | `stanley-src/grades/<slug>.before.jpg` and `<slug>.after.jpg` | The **same frame**, same resolution: the camera original (F-Log / Samsung Log) and the final grade. The script refuses mismatched sizes |
-| Recording | `stanley-src/sounds/<slug>.wav` (or flac/mp3/m4a) | Original field recordings only. Needs `ffmpeg` on PATH. Becomes AAC plus waveform peaks |
+| Colour grade | `stanley-src/grades/<slug>.before.jpg` and `<slug>.after.jpg` | The **same frame**, same resolution: camera original and final grade |
+| Recording | `stanley-src/sounds/<slug>.wav` (or flac/mp3/m4a) | Original field recordings only. Becomes AAC plus waveform peaks |
 
-**Colour & Light** and **The Sound of Places** stay hidden until `grades` / `sounds`
-contain entries whose files exist. Nothing simulated is ever shown.
+**Selected films**, **Colour & Light** and **The Sound of Places** are hidden for now (see the
+comments in `index.html`). The last two appear on their own once `grades` / `sounds` have entries.
 
-To offer ambient sound on the opening screen, set `heroSound` to a recording's slug. It
-never plays until the visitor presses the button.
+When adding a film, also add it to the JSON-LD block in `index.html` (`hasPart`), and bump
+`<lastmod>` in `sitemap.xml`.
 
-## Hero loop
+## Things to remember
 
-`media/hero/reeds.webm` and `reeds.mp4` are a 3.8 s seamless loop of a single shot from
-*Foggy Lake Camping*: the reeds framed by the large tree trunk on the left. The shot's
-last second is crossfaded into its first, so the seam is invisible. It always plays (muted, looped),
-whatever the OS motion or Save-Data settings; if a browser blocks autoplay it starts on
-the visitor's first touch, scroll or key press. The still shows until it is moving.
-The poster `stills/hero-reeds` is the loop's first frame (0:46.4).
-
-To replace it, export a 6 to 10 s muted 1280x720 clip as VP9 webm and H.264 mp4
-(`-pix_fmt yuv420p -movflags +faststart`), under about 2 MB each.
-
-## Notes
-
-- The page needs no backend, API keys or third-party scripts. YouTube is only contacted
-  when a visitor opens a film (`youtube-nocookie.com`, one player at a time).
-- Testing locally: serve the repo root (`python -m http.server`) and open `/stanley/`.
-  Every animation (hero loop, smooth scroll, reveals, parallax, transitions) runs
-  regardless of the OS reduce-motion setting.
-# stanleyvanadventures
+- **CSP hash:** `netlify.toml` allows exactly one inline script, by hash:
+  `document.documentElement.classList.add("js");` in `index.html`. If you change that line,
+  recompute the hash (`node -e "console.log(require('crypto').createHash('sha256').update('<script text>').digest('base64'))"`)
+  or the page loses its JS styling.
+- **Cache:** fonts are cached for a year and media for 30 days. If you replace a media file
+  under the same name, give it a new name instead. CSS/JS revalidate on every load; no action needed.
+- **New icons:** replace `src-assets/avatar.jpg` and run `npm run icons`.
+- `security.txt` expires on 2027-12-22: bump the date yearly.

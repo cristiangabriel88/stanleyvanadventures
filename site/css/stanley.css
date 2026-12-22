@@ -558,7 +558,35 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
   .btn-primary:hover::before { transform: scaleX(0); }
   .btn-quiet:hover { background-size: 0% 1px, 100% 1px; }
 }
-.credits-roll { padding: 22px var(--gutter) 28px; font-family: var(--display); font-size: 13px; color: rgba(228, 226, 218, 0.55); border-top: 1px solid rgba(228, 226, 218, 0.12); }
+.credits-roll {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px;
+  padding: 22px var(--gutter) 28px; font-family: var(--display); font-size: 13px; line-height: 1.5;
+  color: rgba(228, 226, 218, 0.55); border-top: 1px solid rgba(228, 226, 218, 0.12);
+}
+.credits-roll p { margin: 0; }
+.credits-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.credits-links a {
+  text-decoration: none; color: rgba(228, 226, 218, 0.75);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: color 0.5s var(--slow), background-size 0.6s var(--settle);
+}
+.credits-links a:hover, .credits-links a:focus-visible { color: var(--fog); background-size: 100% 1px; }
+.credits-small { margin-left: auto !important; }
+@media (max-width: 700px) {
+  .credits-roll { flex-direction: column; gap: 14px; }
+  .credits-small { margin-left: 0 !important; }
+}
+/* ---------- text pages (privacy) ---------- */
+.doc { max-width: 760px; padding: clamp(120px, 16vw, 200px) var(--gutter) clamp(72px, 10vw, 140px); }
+.doc .section-title { margin-bottom: clamp(28px, 4vw, 48px); }
+.doc h2 { margin: 2.4em 0 0.6em; font-family: var(--display); font-stretch: 112%; font-weight: 400; font-size: clamp(1.2rem, 0.8vw + 1rem, 1.5rem); line-height: 1.25; }
+.doc ul { margin: 0 0 1.1em; padding-left: 1.2em; }
+.doc li { margin-bottom: 0.4em; }
+.doc li::marker { color: var(--lantern); }
+.doc a { text-decoration-color: rgba(228, 226, 218, 0.4); text-underline-offset: 3px; transition: text-decoration-color 0.4s var(--slow); }
+.doc a:hover { text-decoration-color: var(--lantern); }
+.doc strong { font-weight: 560; }
+.doc-date { margin-top: 3em !important; font-family: var(--display); font-size: 13px; opacity: 0.6; }
 .noscript { padding: 24px var(--gutter); background: var(--fog); color: var(--ink); }
 /* Back to top: a small drop of liquid glass. Smoky enough to read over the
    light sections, clear enough to let the photographs glow through. */
