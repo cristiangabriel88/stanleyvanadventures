@@ -169,7 +169,7 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .opening-media img, .opening-media video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
-.opening-media img { object-position: 80% 50%; } /* keeps the van in frame, as the field loop does */
+.opening-media img { object-position: 79% 50%; } /* phones: the bike wheel sits between the Y and S of the title, as the field loop does */
 @media (min-width: 701px) { .opening-media img { object-position: 30% 50%; } } /* matches the wider field loop */
 .opening-media video { opacity: 0; transition: opacity 2.4s var(--slow); }
 .opening-media video.is-playing { opacity: 1; }
@@ -324,6 +324,7 @@ a, button { transition: outline-offset 0.35s var(--settle); }
 .intro-text p:not(.lede) { color: var(--ink-soft); }
 /* Fills the whole space beside the text and sits on the text's vertical middle. */
 .intro-figure { grid-column: 6 / span 6; margin: 0; transform: translateX(calc((100% + var(--col-gap)) / 12)); } /* nudged half a column right */
+.intro-figure .ph { aspect-ratio: 16 / 9; } /* fixed frame, whatever image fills it */
 .intro-figure .label { margin-top: 14px; color: var(--ink-soft); }
 
 /* ---------- 3. films ---------- */
@@ -508,6 +509,7 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
 .process { padding-bottom: clamp(80px, 10vw, 160px); }
 .process .section-head, .disciplines { max-width: calc(1600px + 2 * var(--gutter)); margin-inline: auto; }
 .process .section-head { padding-top: calc(var(--section-pad) / 2); padding-bottom: clamp(32px, 4vw, 56px); }
+.process .section-note { max-width: none; } /* short enough to sit on one line where there is room */
 .disciplines {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: clamp(16px, 2vw, 32px); row-gap: clamp(48px, 5vw, 80px);
@@ -769,11 +771,17 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
   .opening { --bar-pad: 18px; --icons-w: 93px; --bar-gap: 6px; }
   .topbar-links { gap: 0; }
   .topbar-links a { width: 34px; }
-  .hero-picker button { padding: 5px 9px; font-size: 11.5px; }
+  .hero-picker { display: none; } /* phones always open on the field */
 
   /* Opening: a larger, calmer title; the scroll cue moves right, clear of the sound button. */
   .opening-title { font-size: min(8.4vw, 3rem); font-stretch: 118%; line-height: 1.04; }
   .opening-text { bottom: 108px; }
+  /* Field still and loop: anchored to the bottom and a touch taller than the screen,
+     which lifts the van (and zooms in slightly) so the wheel clears the title. */
+  .opening-media img, .opening-media video.is-field { top: auto; height: 108%; }
+  /* The picture and loop are simply there: no fade or slow zoom on arrival (the title still settles in). */
+  .js .opening-media, .is-ready .opening-media { opacity: 1; transform: none; transition: none; }
+  .opening-media video { transition: none; }
   .opening-line { margin-top: 16px; font-size: 1.02rem; max-width: 28ch; }
   .scroll-cue { left: auto; right: calc(var(--gutter) - 22px); transform: none; height: 64px; }
 

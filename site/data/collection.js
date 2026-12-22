@@ -170,8 +170,8 @@ window.STANLEY = {
       alt: "A sandy beach at dusk with tufts of grass, pink clouds over the sea and two small figures at the water's edge." },
   ],
 
-  intro: { slug: "hills-window",
-    alt: "Looking out of the van's open side door over golden hills and a blue sky, an enamel mug, a tin of beans and a jar of honey on the table." },
+  intro: { slug: "van-trees",
+    alt: "Stanley parked on sunlit grass between old trees in fresh spring leaf." },
 
   disciplines: [
     { name: "Framing", slug: "oak-valley",
@@ -195,8 +195,8 @@ window.STANLEY = {
   ],
 
   studio: {
-    van: { slug: "van-trees",
-      alt: "Stanley parked on sunlit grass between old trees in fresh spring leaf." },
+    van: { slug: "hills-window-v2",
+      alt: "Looking out of the van's open side door over golden hills and a blue sky, an enamel mug on the table." },
     details: [
       { slug: "van-interior",
         alt: "Inside the van through the open sliding door: wooden cabinets, the fridge, the bench seat and the swivelled front seats, trees outside the windows." },

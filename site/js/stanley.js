@@ -431,23 +431,26 @@
     // Two loops, switchable from the top bar (also ?hero=<slug>; the last
     // choice is remembered). The first is the default and matches the still in
     // the HTML. `pos` keeps the van in frame when the screen crops the picture.
-    // `wide` is an alternative file for screens above the phone breakpoint
-    // (field: stabilised, tighter crop, 1080p with grain); phones keep `slug`.
+    // `file` overrides the file name on every screen (field: stabilised, tighter
+    // crop, 1080p with grain). `wide` is an alternative file for screens above
+    // the phone breakpoint (forest: 1080p, warmer, darker grade); phones keep `slug`.
+    // `cls` goes on the video (field: lifted on phones, see .opening-media .is-field).
     var LOOPS = [
-      { slug: "van-field", wide: "van-field-v2", widePos: "30% 50%", label: "Field", pos: "80% 50%" },
-      { slug: "van-forest", label: "Forest", pos: "62% 50%" },
+      { slug: "van-field", file: "van-field-v2", cls: "is-field", widePos: "30% 50%", label: "Field", pos: "79% 50%" },
+      { slug: "van-forest", wide: "van-forest-v2", label: "Forest", pos: "62% 50%" },
     ];
     var isWide = window.matchMedia("(min-width: 701px)").matches;
     function findLoop(slug) { return LOOPS.filter(function (l) { return l.slug === slug; })[0]; }
     var wanted = null;
-    try { wanted = new URLSearchParams(location.search).get("hero") || localStorage.getItem("sva:hero"); } catch (e) { /* storage blocked */ }
+    // Phones have no switch (see .hero-picker), so a remembered choice is ignored there.
+    try { wanted = new URLSearchParams(location.search).get("hero") || (isWide ? localStorage.getItem("sva:hero") : null); } catch (e) { /* storage blocked */ }
     var current = findLoop(wanted) || LOOPS[0];
 
     function makeVideo(loop) {
-      var file = isWide && loop.wide ? loop.wide : loop.slug;
+      var file = (isWide && loop.wide) || loop.file || loop.slug;
       var pos = isWide && loop.widePos ? loop.widePos : loop.pos;
-      var poster = loop === LOOPS[0] && img ? img.currentSrc || img.src : "media/hero/" + loop.slug + ".webp";
-      var nv = el("video", { muted: true, autoplay: true, loop: true, playsinline: true, "webkit-playsinline": true, preload: "auto", disablepictureinpicture: true, "aria-hidden": "true", tabindex: "-1", poster: poster, style: "object-position:" + pos }, [
+      var poster = loop === LOOPS[0] && img ? img.currentSrc || img.src : "media/hero/" + file + ".webp";
+      var nv = el("video", { class: loop.cls || null, muted: true, autoplay: true, loop: true, playsinline: true, "webkit-playsinline": true, preload: "auto", disablepictureinpicture: true, "aria-hidden": "true", tabindex: "-1", poster: poster, style: "object-position:" + pos }, [
         el("source", { src: "media/hero/" + file + ".webm", type: "video/webm" }),
         el("source", { src: "media/hero/" + file + ".mp4", type: "video/mp4" }),
       ]);

@@ -32,10 +32,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="fonts/Archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 700px)"
-        imagesrcset="media/stills/hero-field-640.avif 640w, media/stills/hero-field-1280.avif 1280w, media/stills/hero-field-1920.avif 1920w"
-        imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 701px)"
+  <link rel="preload" as="image" type="image/avif"
         imagesrcset="media/stills/hero-field-v2-1280.avif 1280w, media/stills/hero-field-v2-1920.avif 1920w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/stanley.css">
@@ -89,12 +86,10 @@
     <section class="opening" aria-labelledby="title" data-opening>
       <div class="opening-media" data-hero-media>
         <picture>
-          <!-- Wider screens: the stabilised, tighter field frame. Phones keep the original. -->
-          <source type="image/avif" media="(min-width: 701px)" srcset="media/stills/hero-field-v2-1280.avif 1280w, media/stills/hero-field-v2-1920.avif 1920w" sizes="100vw">
-          <source type="image/webp" media="(min-width: 701px)" srcset="media/stills/hero-field-v2-1280.webp 1280w, media/stills/hero-field-v2-1920.webp 1920w" sizes="100vw">
-          <source type="image/avif" srcset="media/stills/hero-field-640.avif 640w, media/stills/hero-field-1280.avif 1280w, media/stills/hero-field-1920.avif 1920w" sizes="100vw">
-          <source type="image/webp" srcset="media/stills/hero-field-640.webp 640w, media/stills/hero-field-1280.webp 1280w, media/stills/hero-field-1920.webp 1920w" sizes="100vw">
-          <img src="media/stills/hero-field-1920.webp" width="1920" height="1080" fetchpriority="high" decoding="async"
+          <!-- The stabilised, tighter field frame, matching the field loop on every screen. -->
+          <source type="image/avif" srcset="media/stills/hero-field-v2-1280.avif 1280w, media/stills/hero-field-v2-1920.avif 1920w" sizes="100vw">
+          <source type="image/webp" srcset="media/stills/hero-field-v2-1280.webp 1280w, media/stills/hero-field-v2-1920.webp 1920w" sizes="100vw">
+          <img src="media/stills/hero-field-v2-1920.webp" width="1920" height="1080" fetchpriority="high" decoding="async"
                alt="The back of the turquoise van with a bicycle on its rack, tail light glowing, a grassy plain and low mountains under heavy cloud.">
         </picture>
       </div>
@@ -117,7 +112,7 @@
       <div class="grid">
         <div class="intro-text reveal">
           <h2 id="intro-title" class="sr">About the project</h2>
-          <p class="lede">Stan is a 1993 Volkswagen&nbsp;T4 campervan, and Stanley Van Adventures is the little film project that grew out of driving him around Eastern Europe.</p>
+          <p class="lede">Stanley Van Adventures is the little film project that grew out of driving Stan, our old campervan, around Eastern&nbsp;Europe.</p>
           <p>What I film lives in the quiet in-between: the road there, setting up camp, fishing, cooking over the stove, waiting out the rain. Slow down and give those moments your full attention and they turn out to be the most beautiful part of the trip, so that's what I set out to capture.</p>
           <p>I film alone or with the help of my partner, then record the sound, edit, colour grade and decide what each video should feel like. It takes a while, but honestly that's the part I enjoy most.</p>
         </div>
@@ -160,7 +155,7 @@
     <section class="stills tone-light" id="still-frames" aria-labelledby="stills-title">
       <div class="grid section-head">
         <h2 id="stills-title" class="section-title reveal">Still Frames</h2>
-        <p class="section-note reveal">Single frames taken from the films.</p>
+        <p class="section-note reveal">Frames from the films, and a few photographs taken along the way.</p>
       </div>
       <div class="exhibition" data-stills></div>
     </section>
@@ -198,7 +193,7 @@
     <section class="process tone-dark" id="process" aria-labelledby="process-title">
       <div class="grid section-head">
         <h2 id="process-title" class="section-title reveal">Beyond the frame</h2>
-        <p class="section-note reveal">A bit about how the videos actually get made.</p>
+        <p class="section-note reveal">A bit about how the videos get made.</p>
       </div>
       <div class="disciplines" data-disciplines></div>
     </section>

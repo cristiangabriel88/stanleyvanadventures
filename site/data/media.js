@@ -8,7 +8,7 @@ window.STANLEY_MEDIA = {
   "stills/fog-reeds": {"w":3840,"h":2160,"widths":[640,1280,1920,2560],"color":"#99a397"},
   "stills/forest-track": {"w":1317,"h":726,"widths":[640,1280,1317],"color":"#6d6433"},
   "stills/hero-reeds": {"w":3840,"h":2160,"widths":[640,1280,1920,2560],"color":"#778a8d"},
-  "stills/hills-window": {"w":4032,"h":2268,"widths":[640,1280,1920,2560],"color":"#6c706e"},
+  "stills/hills-window-v2": {"w":2688,"h":1512,"widths":[640,1280,1920,2560],"color":"#6e7572"},
   "stills/hillside-dusk": {"w":1323,"h":737,"widths":[640,1280,1323],"color":"#4a472b"},
   "stills/hillside-sun": {"w":1321,"h":733,"widths":[640,1280,1321],"color":"#504d2d"},
   "stills/kindle-lights": {"w":1307,"h":731,"widths":[640,1280,1307],"color":"#3c291d"},
