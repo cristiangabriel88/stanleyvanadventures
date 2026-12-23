@@ -127,6 +127,17 @@
   padding: clamp(84px, 11vh, 120px) var(--gutter) clamp(64px, 10vh, 100px);
 }
 .j-top.is-tall { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+/* back: above the breadcrumb */
+a.j-back {
+  display: inline-flex; align-items: center; gap: 8px; width: auto;
+  margin: 0 0 clamp(14px, 1.8vw, 22px); padding: 6px 14px 6px 10px;
+  border: 1px solid rgba(228, 226, 218, 0.28); border-radius: 999px;
+  font-family: var(--display); font-size: 13px; color: var(--pale); text-decoration: none;
+  transition: border-color 0.4s var(--slow), background-color 0.4s var(--slow), color 0.4s var(--slow);
+}
+a.j-back svg { width: 16px; height: 16px; transition: transform 0.5s var(--settle); }
+a.j-back:hover, a.j-back:focus-visible { border-color: var(--lantern); background-color: rgba(228, 226, 218, 0.06); color: var(--fog); }
+a.j-back:hover svg, a.j-back:focus-visible svg { transform: translateX(-3px); }
 .j-title {
   margin: 0; max-width: 16ch;
   font-family: var(--display); font-stretch: 112%; font-weight: 300;
@@ -153,6 +164,7 @@
   .j-top, .j-top.is-tall { display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 78px 0 64px; }
   .j-head { display: contents; }
   .j-head > * { box-sizing: border-box; width: 100%; padding-inline: var(--gutter); text-align: left; }
+  .j-head > a.j-back { width: auto; align-self: flex-start; margin: 0 0 12px var(--gutter); padding: 5px 13px 5px 9px; }
   .j-top .j-crumbs { margin-bottom: 12px; }
   .j-title { font-size: clamp(1.7rem, 7.4vw, 2.4rem); max-width: none; }
   .j-meta { margin-top: 10px; }
@@ -182,9 +194,12 @@
 .j-body a:hover, .j-body a:focus-visible { color: var(--fog); text-decoration-color: var(--lantern); }
 .j-body > .j-updated { margin-top: 28px; color: var(--pale-soft); }
 
-/* Photographs sit in the text column: a photograph and the words about it share one screen. */
-.j-body > .j-fig { max-width: min(var(--measure), calc(56svh * 4 / 3)); margin-block: clamp(22px, 3vw, 36px); }
-.j-body > .j-fig.is-tall { max-width: min(340px, calc(60svh * 3 / 4)); }
+/* Photographs sit in the text column: a photograph and the words about it share one screen.
+   Photographs that follow one another are wrapped in .j-run / .j-run-row for the desktop gallery;
+   below desktop those wrappers step aside and the photographs stack as single figures. */
+.j-run, .j-run-row { display: contents; }
+.j-body .j-fig { max-width: min(var(--measure), calc(56svh * 4 / 3)); margin-block: clamp(22px, 3vw, 36px); margin-inline: auto; }
+.j-body .j-fig.is-tall { max-width: min(340px, calc(60svh * 3 / 4)); }
 .j-fig img, .j-pair img { display: block; width: 100%; height: auto; background: var(--charcoal); }
 .j-fig figcaption, .j-pair figcaption { margin-top: 8px; color: var(--pale-soft); }
 .j-body > .j-pair {
@@ -196,13 +211,62 @@
 .j-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
 .j-pair.is-tall img { aspect-ratio: 3 / 4; }
 .j-tag { display: inline-block; margin-right: 0.9em; color: var(--lantern); letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
-.j-body > .j-fig + h2, .j-body > .j-pair + h2 { margin-top: clamp(22px, 3vw, 36px); }
+.j-body > .j-fig + h2, .j-body > .j-run + h2, .j-body > .j-pair + h2 { margin-top: clamp(22px, 3vw, 36px); }
 @media (max-width: 759px) {
   /* before and after stay side by side on a phone, so the comparison survives */
   .j-body > .j-pair { max-width: none; gap: 6px; margin-inline: calc(-1 * var(--gutter)); }
   .j-pair figcaption { padding-inline: 12px; font-size: 12px; }
   .j-pair .j-tag { display: block; margin: 0 0 2px; }
-  .j-body > .j-fig.is-tall { max-width: min(62%, calc(56svh * 3 / 4)); }
+  .j-body .j-fig.is-tall { max-width: min(62%, calc(56svh * 3 / 4)); }
+}
+
+/* Desktop: the story spreads out like a printed feature. A rail on the left carries the headings and the
+   captions; the text keeps its comfortable measure beside it; photographs run past the text to the right
+   edge, and photographs that follow one another sit in rows, all of a row equally tall. */
+@media (min-width: 1100px) {
+  .j-body {
+    box-sizing: border-box; max-width: calc(1280px + 2 * var(--gutter)); margin-inline: auto;
+    display: grid; grid-template-columns: [rail-start] minmax(10rem, 1fr) [rail-end main-start] minmax(0, 3.3fr) [main-end];
+    column-gap: clamp(36px, 4vw, 72px); align-items: start;
+    --section: clamp(48px, 5vw, 76px);
+  }
+  .j-body > * { grid-column: main; margin-inline: 0; }
+  /* a heading sits in the rail, level with the first lines of its section */
+  .j-body > h2 {
+    grid-column: rail; margin: var(--section) 0 0; padding-top: 14px;
+    border-top: 1px solid rgba(228, 226, 218, 0.16);
+    font-size: clamp(1.2rem, 0.7vw + 0.9rem, 1.5rem); line-height: 1.18; text-wrap: balance;
+  }
+  .j-body > h2 + p, .j-body > h2 + ul { margin-top: calc(var(--section) + 14px); }
+  .j-body > h2:first-child, .j-body > h2:first-child + p, .j-body > h2:first-child + ul { margin-top: 0; }
+  .j-body > .j-fig + h2, .j-body > .j-run + h2, .j-body > .j-pair + h2 { margin-top: var(--section); }
+  .j-body > .j-fig + h2 + p, .j-body > .j-run + h2 + p, .j-body > .j-pair + h2 + p,
+  .j-body > .j-fig + h2 + ul, .j-body > .j-run + h2 + ul, .j-body > .j-pair + h2 + ul { margin-top: calc(var(--section) + 14px); }
+
+  .j-body > .j-fig, .j-body > .j-run, .j-body > .j-pair { margin-block: clamp(20px, 2.4vw, 36px); }
+
+  /* one photograph: as wide as the story allows, its caption in the rail beside its lower edge */
+  .j-body > .j-fig {
+    grid-column: rail-start / main-end; max-width: none;
+    display: grid; grid-template-columns: subgrid; align-items: end;
+  }
+  .j-body > .j-fig > picture { grid-column: main; grid-row: 1; max-width: min(100%, calc(70svh * var(--r))); }
+  .j-body > .j-fig.is-tall > picture { max-width: min(420px, calc(74svh * var(--r))); }
+  .j-body > .j-fig > figcaption {
+    grid-column: rail; grid-row: 1; margin: 0; padding-top: 10px;
+    border-top: 1px solid rgba(228, 226, 218, 0.16); max-width: 26ch;
+  }
+
+  /* photographs in a row: across the rail and the text, sharing the width by their proportions */
+  .j-body > .j-run { grid-column: rail-start / main-end; max-width: none; display: grid; row-gap: clamp(18px, 2vw, 28px); }
+  /* a row never stands taller than most of the screen: past that it narrows instead */
+  .j-run-row { display: flex; gap: 12px; align-items: flex-start; max-width: calc(64svh * var(--sum) + (var(--n) - 1) * 12px); }
+  .j-body .j-run .j-fig { flex: var(--r) 1 0; min-width: 0; max-width: none; margin: 0; }
+  .j-run .j-fig figcaption { max-width: 48ch; }
+
+  /* before and after: side by side across the rail and the text */
+  .j-body > .j-pair { grid-column: rail-start / main-end; max-width: min(100%, calc(60svh * 8 / 3)); gap: 12px; }
+  .j-body > .j-pair.is-tall { grid-column: main; max-width: min(620px, calc(66svh * 3 / 2)); }
 }
 
 /* ---------- 3. closing screen: films, more entries, credits ---------- */

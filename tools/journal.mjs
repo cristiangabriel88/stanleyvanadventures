@@ -53,15 +53,29 @@ function photo(a, name) {
   if (media[name]) for (const w of media[name].widths) for (const e of ['avif', 'webp']) need(existsSync(join(site, 'media/journal', `${name}-${w}.${e}`)), `${a.file}: file missing for photo "${name}" (${w}.${e})`);
   return media[name] || { w: 16, h: 9, widths: [720] };
 }
-function figure(a, name, alt, caption) {
+// `--r` is the photo's width over height: on desktop a row of photographs shares it out so they stand equally tall.
+function figure(a, { name, alt, caption }, { inRow = false, pad = '      ' } = {}) {
   const m = photo(a, name);
   need(alt, `${a.file}: photo "${name}" has no alt text`);
   a.photos.push({ name, alt, caption, m });
   const tall = m.h > m.w;
-  return `      <figure class="j-fig${tall ? ' is-tall' : ''} j-reveal">
-        ${picture(name, m, alt, { sizes: tall ? '(min-width: 620px) 540px, 100vw' : '(min-width: 1240px) 1120px, 100vw' })}${caption ? `
-        <figcaption class="label">${inline(caption, a)}</figcaption>` : ''}
-      </figure>`;
+  const sizes = inRow ? '(min-width: 1100px) 42vw, (min-width: 620px) 540px, 100vw' : tall ? '(min-width: 620px) 540px, 100vw' : '(min-width: 1240px) 1120px, 100vw';
+  return `${pad}<figure class="j-fig${tall ? ' is-tall' : ''} j-reveal" style="--r: ${(m.w / m.h).toFixed(4)}">
+${pad}  ${picture(name, m, alt, { sizes })}${caption ? `
+${pad}  <figcaption class="label">${inline(caption, a)}</figcaption>` : ''}
+${pad}</figure>`;
+}
+// Photographs that follow one another become a gallery on desktop: rows of up to three, as even as they go.
+// On a phone the wrappers step aside and the photographs stack in the text column as before.
+function run(a, figs) {
+  if (figs.length === 1) return figure(a, figs[0]);
+  const n = Math.ceil(figs.length / 3), rows = [];
+  for (let i = 0, at = 0; i < n; i++) { const k = Math.floor(figs.length / n) + (i < figs.length % n ? 1 : 0); rows.push(figs.slice(at, at += k)); }
+  return `      <div class="j-run">
+${rows.map((r) => `        <div class="j-run-row" style="--sum: ${r.reduce((s, f) => s + photo(a, f.name).w / photo(a, f.name).h, 0).toFixed(4)}; --n: ${r.length}">
+${r.map((f) => figure(a, f, { inRow: true, pad: '          ' })).join('\n')}
+        </div>`).join('\n')}
+      </div>`;
 }
 function pair(a, lines) {
   const sides = lines.map((l) => { const i = l.indexOf(':'); const [name, alt, caption] = l.slice(i + 1).split('|').map((s) => s.trim()); return { tag: l.slice(0, i).trim(), name, alt, caption, m: photo(a, name) }; });
@@ -77,19 +91,25 @@ ${sides.map((s) => { need(s.alt, `${a.file}: photo "${s.name}" has no alt text`)
 function render(a) {
   a.links = []; a.photos = [];
   let first = true;
-  return a.body.trim().split(/\n{2,}/).map((block) => {
+  const out = [], figs = [];
+  const flush = () => { if (figs.length) out.push(run(a, figs.splice(0))); };
+  for (const block of a.body.trim().split(/\n{2,}/)) {
     const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
     if (lines[0].startsWith('::figure')) {
       const get = (k) => (lines.find((l) => l.startsWith(k + ':')) || '').slice(k.length + 1).trim();
-      return figure(a, lines[0].slice(8).trim(), get('alt'), get('caption'));
+      figs.push({ name: lines[0].slice(8).trim(), alt: get('alt'), caption: get('caption') });
+      continue;
     }
-    if (lines[0] === '::pair') return pair(a, lines.slice(1));
-    if (lines[0].startsWith('## ')) return `      <h2>${inline(lines[0].slice(3), a)}</h2>`;
-    if (lines.every((l) => l.startsWith('- '))) return `      <ul>\n${lines.map((l) => `        <li>${inline(l.slice(2), a)}</li>`).join('\n')}\n      </ul>`;
+    flush();
+    if (lines[0] === '::pair') out.push(pair(a, lines.slice(1)));
+    else if (lines[0].startsWith('## ')) out.push(`      <h2>${inline(lines[0].slice(3), a)}</h2>`);
+    else if (lines.every((l) => l.startsWith('- '))) out.push(`      <ul>\n${lines.map((l) => `        <li>${inline(l.slice(2), a)}</li>`).join('\n')}\n      </ul>`);
     // The first paragraph is the lede: it sits beside the title on the opening screen, not in the body.
-    if (first) { first = false; a.lede = inline(lines.join(' '), a); return ''; }
-    return `      <p>${inline(lines.join(' '), a)}</p>`;
-  }).filter(Boolean).join('\n');
+    else if (first) { first = false; a.lede = inline(lines.join(' '), a); }
+    else out.push(`      <p>${inline(lines.join(' '), a)}</p>`);
+  }
+  flush();
+  return out.join('\n');
 }
 
 // ---------- pages ----------
@@ -101,7 +121,7 @@ function films(a) {
   const ids = Object.keys(FILMS), at = Math.max(0, ids.indexOf(a.video));
   const pick = [0, 1, 2].map((i) => ids[(at + i) % ids.length]);
   return `<div class="j-films j-reveal">
-        <h2 class="j-end-title label">Where Stan goes when he works</h2>
+        <h2 class="j-end-title label">Videos from our adventures</h2>
         <ul class="j-films-list">
 ${pick.map((id) => { const f = FILMS[id], m = filmSizes[`films/${id}`]; const w = m.widths[0], h = Math.round((w * m.h) / m.w); return `          <li><a class="j-film" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" data-out="youtube">
             <picture class="j-film-cover">
@@ -127,6 +147,7 @@ function articlePage(a, all) {
   const main = `    <article class="j-article">
       <section class="j-top${hero.h > hero.w ? ' is-tall' : ''}" aria-labelledby="title" data-opening>
         <header class="j-head">
+          <a class="j-back" href="/journal/" aria-label="Back to the journal">${ARROW('M19 12H5.5M11 6l-6 6 6 6')}<span>Back</span></a>
           <nav class="j-crumbs label" aria-label="Breadcrumb"><a href="/">Stanley Van Adventures</a><span aria-hidden="true"> / </span><a href="/journal/">Journal</a><span aria-hidden="true"> / </span><span>${esc(a.category)}</span></nav>
           <h1 id="title" class="j-title">${esc(a.title)}</h1>
           <p class="j-meta label"><time datetime="${a.date}">${longDate(a.date)}</time><span aria-hidden="true"> · </span>${esc(a.author)}<span aria-hidden="true"> · </span>${count} photographs</p>

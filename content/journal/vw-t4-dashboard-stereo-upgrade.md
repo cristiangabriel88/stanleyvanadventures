@@ -11,7 +11,7 @@ imageAlt: The centre console of a 1993 VW T4 dashboard after the refit, with a B
 category: Interior
 order: 6
 related: vw-t4-air-conditioning-retrofit, vw-t4-headliner-wall-lining, vw-t4-automatic-to-manual-gearbox-swap
-video: J43SIMfjNrA
+video: g_LZWd7obWw
 draft: false
 ---
 

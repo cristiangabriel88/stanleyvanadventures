@@ -13,7 +13,6 @@ export const FILMS = {
   MDwFxk2AR1I: { title: '1993 VW T4 Foggy Lake Camping', alt: 'The van parked in a misty autumn forest beside a lake.' },
   LjLJCSKy_eI: { title: "Forest Camping in Some of Europe's Oldest Mountains", alt: 'The van among trees in the mountains.' },
   'Ppk-g0KiSME': { title: 'Moments with Our VW T4: Silent Camping Montage', alt: 'Three frames from the film: the van under spring oaks, coffee poured into a mug, the van lit with string lights.' },
-  J43SIMfjNrA: { title: '23 Minutes of Focus: Work With Me in My VW T4 Campervan', alt: 'Working at a laptop inside the van, rain and fog outside the window.' },
   g_LZWd7obWw: { title: 'VW T4 Campervan Winter Escape: Snow, Silence & Getting Stuck', alt: 'The van in a snowy landscape.' },
   'JTU-soBqmpM': { title: '1993 VW T4 River Camping Alone', alt: 'The van parked by a river in early spring.' },
 };
@@ -39,7 +38,7 @@ const ICONS = `<a href="${YOUTUBE}" target="_blank" rel="noopener" data-out="you
       <a href="mailto:contact@stanleyvanadventures.com" data-out="email" data-tip="contact@stanleyvanadventures.com" aria-label="Email contact@stanleyvanadventures.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>`;
 
 export const footer = () => `<footer class="credits-roll">
-    <p>Films, photographs and words by ${AUTHOR}.</p>
+    <p>Films, photographs and words by <a class="credits-name" href="https://cristiangabriel.dev/" target="_blank" rel="noopener">${AUTHOR}<span class="sr"> (opens in a new tab)</span></a>.</p>
     <ul class="credits-links">
       <li><a href="/">Home</a></li>
       <li><a href="/journal/">Journal</a></li>

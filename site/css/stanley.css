@@ -649,12 +649,13 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
 }
 .credits-roll p { margin: 0; }
 .credits-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
-.credits-links a {
+.credits-links a, a.credits-name {
   text-decoration: none; color: rgba(228, 226, 218, 0.75);
   background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
   transition: color 0.5s var(--slow), background-size 0.6s var(--settle);
 }
-.credits-links a:hover, .credits-links a:focus-visible { color: var(--fog); background-size: 100% 1px; }
+a.credits-name { color: rgba(228, 226, 218, 0.88); }
+.credits-links a:hover, .credits-links a:focus-visible, a.credits-name:hover, a.credits-name:focus-visible { color: var(--fog); background-size: 100% 1px; }
 .credits-small { margin-left: auto !important; }
 @media (max-width: 700px) {
   .credits-roll { flex-direction: column; gap: 14px; }
