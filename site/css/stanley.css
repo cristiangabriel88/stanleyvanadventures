@@ -567,6 +567,10 @@ dialog { padding: 0; border: 0; max-width: none; max-height: none; }
 .studio-text .lede { font-size: clamp(1.05rem, 0.5vw + 0.95rem, 1.3rem); }
 .studio-text p { max-width: 52ch; }
 .studio-text p:not(.lede) { color: rgba(228, 226, 218, 0.78); font-size: 0.95em; }
+/* the one quiet way into Stan's Journal */
+.studio .studio-text p.studio-journal { margin-top: 1.1em; font-family: var(--display); font-size: 13px; letter-spacing: 0.01em; }
+.studio-journal a { text-decoration: none; color: rgba(228, 226, 218, 0.75); padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; transition: color 0.5s var(--slow), background-size 0.6s var(--settle); }
+.studio-journal a:hover, .studio-journal a:focus-visible { color: var(--fog); background-size: 100% 1px; }
 .studio-mosaic figure { margin: 0; }
 .studio-van .ph, .studio-detail .ph { aspect-ratio: 16 / 10; }
 .studio .kit { margin-top: clamp(24px, 5vh, 64px); }

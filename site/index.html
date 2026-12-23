@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Stanley Van Adventures, films by Cristian Gabriel</title>
-  <meta name="description" content="Quiet films recorded from a 1993 Volkswagen T4 campervan, travelling around Eastern Europe. Filmed, edited, graded and recorded by Cristian Gabriel.">
+  <title>Stanley Van Adventures | 1993 VW T4 Campervan &amp; Slow Travel</title>
+  <meta name="description" content="Explore Eastern Europe in a 1993 Volkswagen T4 campervan with its original Fischer Wohnmobile conversion. Discover camping films, van improvements, photography and real campervan ownership experiences.">
   <link rel="canonical" href="https://stanleyvanadventures.com/">
   <meta name="theme-color" content="#18221D">
   <meta name="color-scheme" content="dark light">
@@ -30,6 +30,7 @@
   <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Stan's Journal · Stanley Van Adventures" href="/journal/feed.xml">
   <link rel="preload" href="fonts/Archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif"
@@ -39,22 +40,43 @@
   <script>document.documentElement.classList.add("js");</script>
 
   <script type="application/ld+json">
-  [{
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Stanley Van Adventures",
-    "url": "https://stanleyvanadventures.com/",
-    "inLanguage": "en"
-  },
   {
     "@context": "https://schema.org",
+    "@graph": [{
+    "@type": "WebSite",
+    "@id": "https://stanleyvanadventures.com/#website",
+    "name": "Stanley Van Adventures",
+    "url": "https://stanleyvanadventures.com/",
+    "inLanguage": "en",
+    "publisher": { "@id": "https://stanleyvanadventures.com/#cristian" },
+    "hasPart": { "@type": "Blog", "@id": "https://stanleyvanadventures.com/journal/#blog", "name": "Stan's Journal", "url": "https://stanleyvanadventures.com/journal/" }
+  },
+  {
+    "@type": "Person",
+    "@id": "https://stanleyvanadventures.com/#cristian",
+    "name": "Cristian Gabriel",
+    "url": "https://cristiangabriel.dev/",
+    "jobTitle": "Filmmaker and photographer"
+  },
+  {
     "@type": "CreativeWorkSeries",
+    "@id": "https://stanleyvanadventures.com/#series",
     "name": "Stanley Van Adventures",
     "url": "https://stanleyvanadventures.com/",
     "image": "https://stanleyvanadventures.com/icon-512.png",
     "sameAs": ["https://www.youtube.com/@stanley_van_adventures", "https://www.instagram.com/stanthevancamper/"],
     "description": "Quiet films recorded from a 1993 Volkswagen T4 campervan, travelling around Eastern Europe.",
-    "creator": { "@type": "Person", "name": "Cristian Gabriel", "url": "https://cristiangabriel.dev/" },
+    "creator": { "@id": "https://stanleyvanadventures.com/#cristian" },
+    "about": {
+      "@type": "Vehicle",
+      "name": "Stan, a 1993 Volkswagen T4 2.4D campervan",
+      "brand": { "@type": "Brand", "name": "Volkswagen" },
+      "model": "Transporter T4",
+      "vehicleModelDate": "1993",
+      "fuelType": "Diesel",
+      "vehicleConfiguration": "Fischer Wohnmobile Piccolo camper conversion with a raised roof and pop-top",
+      "color": "Turquoise"
+    },
     "hasPart": [
       { "@type": "VideoObject", "name": "1993 VW T4 Foggy Lake Camping | Rain & Smallest fish ever", "description": "I woke up to a particularly foggy morning, got some editing work done on a video and spent a bit of time fishing.", "uploadDate": "2026-12-18", "duration": "PT10M45S", "thumbnailUrl": "https://i.ytimg.com/vi/MDwFxk2AR1I/maxresdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/MDwFxk2AR1I", "url": "https://www.youtube.com/watch?v=MDwFxk2AR1I" },
       { "@type": "VideoObject", "name": "1993 VW T4 Campervan | Forest Camping in Some of Europe's Oldest Mountains", "description": "We packed up the old VW T4 and headed into the mountains for a little break from everything.", "uploadDate": "2026-10-28", "duration": "PT16M19S", "thumbnailUrl": "https://i.ytimg.com/vi/LjLJCSKy_eI/maxresdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/LjLJCSKy_eI", "url": "https://www.youtube.com/watch?v=LjLJCSKy_eI" },
@@ -64,6 +86,7 @@
       { "@type": "VideoObject", "name": "1993 VW T4 River Camping Alone | 4K Relaxing ASMR Nature Sounds | No Talking", "description": "A quiet early spring escape in our 1993 VW T4 campervan.", "uploadDate": "2026-03-28", "duration": "PT21M54S", "thumbnailUrl": "https://i.ytimg.com/vi/JTU-soBqmpM/maxresdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/JTU-soBqmpM", "url": "https://www.youtube.com/watch?v=JTU-soBqmpM" }
     ]
   }]
+  }
   </script>
 </head>
 <body>
@@ -131,6 +154,7 @@
           <div class="studio-text reveal">
             <p class="lede">Stan is a 1993 Volkswagen&nbsp;T4&nbsp;2.4D Piccolo Fischer Wohnmobile camper conversion with turquoise paint, pastel polka dots and a white raised roof and poptop tent.</p>
             <p>Inside there is a bed, a small kitchen with a stove and sink, a fridge, storage and a table that sets up in seconds. It is where the films are shot, where the coffee is made, and on rainy mornings where some of the editing gets done.</p>
+            <p class="studio-journal"><a href="/journal/" data-out="journal">Stan's Journal: repairs and improvements<span aria-hidden="true"> &rarr;</span></a></p>
           </div>
           <div class="kit reveal">
             <h3 class="kit-title">What the films are made with</h3>
@@ -214,6 +238,7 @@
           <li><a href="mailto:contact@stanleyvanadventures.com" data-out="email">contact@stanleyvanadventures.com</a></li>
           <li><a href="https://www.youtube.com/@stanley_van_adventures" target="_blank" rel="noopener" data-out="youtube">YouTube<span class="sr"> (opens in a new tab)</span></a></li>
           <li><a href="https://www.instagram.com/stanthevancamper/" target="_blank" rel="noopener" data-out="instagram">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="/journal/">Journal</a></li>
           <li><a href="/privacy/">Privacy</a></li>
         </ul>
         <p class="credits-small">&copy; 2026 Stanley Van Adventures</p>

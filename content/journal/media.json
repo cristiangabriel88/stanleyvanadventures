@@ -1,0 +1,450 @@
+{
+ "vw-t4-2-4d-engine-bay": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-ac-heater-box-and-blower-fitted": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-ac-heater-box-foam-seal": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-automatic-gear-selector-as-bought": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "vw-t4-cab-roof-bare-metal": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-camper-interior-as-bought": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-camper-kitchen-and-swivel-seats": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-camper-kitchen-worktop": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-campervan-pop-top-raised": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-campervan-under-snow": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-chassis-rail-rust-hole": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-chassis-rail-welded": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-clutch-pedal-fitted": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-as-bought": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-frame-refitted": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-nearly-done": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-new-stereo-voltmeter": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-refit-in-progress": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-removed-heater-box-out": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-dashboard-removed-wiring": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-engine-bay-finished": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-engine-front-end-removed": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-first-strip-of-new-lining": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-fischer-piccolo-campervan-side-view": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-front-end-going-back-together": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-front-panel-and-radiator-refitted": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-headliner-old-vs-new": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-high-roof-camper-in-town": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-manual-gear-lever": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-new-headliner-cab": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-new-headliner-close-up": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-new-lining-above-kitchen-window": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-old-headliner-stains": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "vw-t4-old-headliner-sun-visors": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-old-trim-above-sliding-door": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-pop-top-ceiling-before": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-pop-top-ceiling-lined": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-pop-top-lined-at-night": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-pop-top-window-from-inside": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-sliding-door-channel-finished": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-sliding-door-channel-painted": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-sliding-door-channel-primer": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-sliding-door-channel-rust": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-sliding-door-channel-sanded": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-sliding-door-new-roller": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "vw-t4-sliding-door-old-roller": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "vw-t4-sliding-door-on-jacks": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "vw-t4-sliding-door-step-refitted": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-stereo-wiring": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-stripped-in-garage": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-underbody-after-coating": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-underbody-cleaned": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-underbody-lanolin-finished": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-underbody-rust-before": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-underbody-rust-converter": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ },
+ "vw-t4-underbody-rustproofed": {
+  "w": 1440,
+  "h": 810,
+  "widths": [
+   720,
+   1440
+  ]
+ }
+}

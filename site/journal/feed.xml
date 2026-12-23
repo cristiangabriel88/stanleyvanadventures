@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Stan's Journal · Stanley Van Adventures</title>
+    <link>https://stanleyvanadventures.com/journal/</link>
+    <atom:link href="https://stanleyvanadventures.com/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes from owning a 1993 Volkswagen T4 campervan with its original Fischer Wohnmobile Piccolo conversion: what broke, what got fixed and what it looked like before and after.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Meet Stan, our 1993 VW T4 campervan</title>
+      <link>https://stanleyvanadventures.com/journal/1993-vw-t4-campervan/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/1993-vw-t4-campervan/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Stan is a 1993 Volkswagen T4 2.4D with its original Fischer Wohnmobile Piccolo camper conversion, a high roof and a pop-top. A short tour in photographs.</description>
+    </item>
+    <item>
+      <title>New lining for the walls and ceiling</title>
+      <link>https://stanleyvanadventures.com/journal/vw-t4-headliner-wall-lining/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/vw-t4-headliner-wall-lining/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Stripping the stained old headliner of a 1993 VW T4 camper to bare metal and gluing in a new lining on the walls, ceiling and pop-top. Before and after.</description>
+    </item>
+    <item>
+      <title>From automatic to five gears</title>
+      <link>https://stanleyvanadventures.com/journal/vw-t4-automatic-to-manual-gearbox-swap/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/vw-t4-automatic-to-manual-gearbox-swap/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>The automatic gearbox in our 1993 VW T4 2.4D camper was failing, so we swapped it for a 5-speed manual. Notes and photographs from a backyard garage.</description>
+    </item>
+    <item>
+      <title>Original air conditioning, thirty-two years late</title>
+      <link>https://stanleyvanadventures.com/journal/vw-t4-air-conditioning-retrofit/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/vw-t4-air-conditioning-retrofit/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Fitting the original VW air conditioning from a donor T4 to our 1993 camper: dashboard out, front end off, and a month of evenings in a backyard garage.</description>
+    </item>
+    <item>
+      <title>Under the van: rust, paint and two coats of lanolin</title>
+      <link>https://stanleyvanadventures.com/journal/vw-t4-underbody-rust-treatment/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/vw-t4-underbody-rust-treatment/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Treating the underbody of a 1993 VW T4 campervan: rust cleared, rust converter, rust-proof paint and two coats of lanolin spray. Before and after photos.</description>
+    </item>
+    <item>
+      <title>The dashboard, put back better than I found it</title>
+      <link>https://stanleyvanadventures.com/journal/vw-t4-dashboard-stereo-upgrade/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/vw-t4-dashboard-stereo-upgrade/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>The dashboard of our 1993 VW T4 camper went back in with a new Bluetooth stereo, a voltmeter, centre vents and every missing blank replaced. Before and after.</description>
+    </item>
+    <item>
+      <title>A sliding door that slides again</title>
+      <link>https://stanleyvanadventures.com/journal/vw-t4-sliding-door-rollers/</link>
+      <guid isPermaLink="true">https://stanleyvanadventures.com/journal/vw-t4-sliding-door-rollers/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>New sliding door rollers for a 1993 VW T4 camper, and a door channel cleared of rust, protected and repainted over four spring days in the garden.</description>
+    </item>
+  </channel>
+</rss>

@@ -215,6 +215,12 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# the journal's feed, served as RSS
+[[headers]]
+  for = "/journal/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+
 # the private corner
 [[headers]]
   for = "/stats/*"

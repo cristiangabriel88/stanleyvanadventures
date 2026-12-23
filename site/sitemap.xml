@@ -1,11 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://stanleyvanadventures.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://stanleyvanadventures.com/privacy/</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/1993-vw-t4-campervan/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-fischer-piccolo-campervan-side-view-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-high-roof-camper-in-town-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-campervan-pop-top-raised-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-camper-kitchen-and-swivel-seats-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-camper-kitchen-worktop-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-pop-top-window-from-inside-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-campervan-under-snow-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/vw-t4-headliner-wall-lining/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-new-headliner-cab-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-old-headliner-sun-visors-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-new-headliner-close-up-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-old-headliner-stains-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-cab-roof-bare-metal-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-first-strip-of-new-lining-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-headliner-old-vs-new-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-old-trim-above-sliding-door-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-new-lining-above-kitchen-window-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-pop-top-ceiling-before-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-pop-top-ceiling-lined-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-pop-top-lined-at-night-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/vw-t4-automatic-to-manual-gearbox-swap/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-engine-front-end-removed-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-automatic-gear-selector-as-bought-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-clutch-pedal-fitted-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-front-end-going-back-together-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-2-4d-engine-bay-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-manual-gear-lever-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/vw-t4-air-conditioning-retrofit/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-stripped-in-garage-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-removed-heater-box-out-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-ac-heater-box-foam-seal-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-ac-heater-box-and-blower-fitted-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-front-panel-and-radiator-refitted-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-engine-bay-finished-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/vw-t4-underbody-rust-treatment/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-underbody-rustproofed-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-underbody-rust-before-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-underbody-after-coating-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-underbody-cleaned-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-underbody-rust-converter-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-underbody-lanolin-finished-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-chassis-rail-rust-hole-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-chassis-rail-welded-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/vw-t4-dashboard-stereo-upgrade/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-new-stereo-voltmeter-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-as-bought-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-removed-wiring-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-frame-refitted-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-refit-in-progress-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-stereo-wiring-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-dashboard-nearly-done-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://stanleyvanadventures.com/journal/vw-t4-sliding-door-rollers/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-channel-finished-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-on-jacks-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-old-roller-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-new-roller-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-channel-rust-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-channel-sanded-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-channel-primer-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-channel-painted-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://stanleyvanadventures.com/media/journal/vw-t4-sliding-door-step-refitted-1440.webp</image:loc></image:image>
   </url>
 </urlset>

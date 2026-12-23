@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "netlify dev",
-    "upload": "node tools/upload.mjs",
+    "journal": "node tools/journal.mjs",
+    "journal-media": "node tools/journal-media.mjs",
+    "upload": "node tools/journal.mjs && node tools/upload.mjs",
     "icons": "node tools/icons.mjs"
   },
   "dependencies": {

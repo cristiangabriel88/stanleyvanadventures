@@ -19,6 +19,8 @@ site/                    everything that is served (Netlify's publish folder)
 netlify/functions/       hit.mts (receives visits), stats.mts (serves the totals)
 netlify/lib/shape.mts    shared cleaning and adding up
 netlify.toml             redirects, bot-probe blocking, security and cache headers
+content/journal/         journal articles (Markdown) and the photo list
+tools/journal*.mjs       build the journal pages, feed, sitemap and photos (docs/journal.md)
 tools/upload.mjs         makes the folder to drag into Netlify
 tools/icons.mjs          channel avatar -> favicon set (needs ffmpeg)
 src-assets/avatar.jpg    the YouTube channel avatar, 900 px master for the icons
@@ -94,8 +96,16 @@ into `site/`. Then add an entry to `site/data/collection.js`; the comment at its
 **Selected films**, **Colour & Light** and **The Sound of Places** are hidden for now (see the
 comments in `index.html`). The last two appear on their own once `grades` / `sounds` have entries.
 
-When adding a film, also add it to the JSON-LD block in `index.html` (`hasPart`), and bump
-`<lastmod>` in `sitemap.xml`.
+When adding a film, also add it to the JSON-LD block in `index.html` (`hasPart`), to `FILMS` in
+`tools/journal-template.mjs`, and bump the home date in `STATIC` at the top of `tools/journal.mjs`
+(`sitemap.xml` is generated now: do not edit it by hand).
+
+## Stan's Journal
+
+`/journal/` is a set of static articles generated from Markdown. Text lives in `content/journal/*.md`,
+photos are imported with `npm run journal-media`, and `npm run journal` writes the pages, the RSS feed and
+`sitemap.xml`. `npm run upload` runs that build first. How to publish an article, how the SEO is wired and
+what to write next: [docs/journal.md](docs/journal.md).
 
 ## Things to remember
 
