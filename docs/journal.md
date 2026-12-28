@@ -3,7 +3,7 @@
 ## How it is built
 
 The journal is plain static HTML, generated on your computer and committed like the rest of `site/`.
-Netlify still does no build.
+Cloudflare also runs `npm run journal` on every deploy (as part of `npm run build`), so a forgotten rebuild is caught there.
 
 ```
 content/journal/<slug>.md       one article: front matter + text
@@ -22,7 +22,7 @@ What the generator writes on every run:
 - `site/journal/feed.xml` (RSS)
 - `site/sitemap.xml`: home, privacy, the journal index and every published article, each with its photos
 
-`npm run upload` runs the generator first, so a deploy always carries a current sitemap and feed.
+`npm run build` runs the generator first, so a deploy always carries a current sitemap and feed.
 
 ### SEO in one place
 
@@ -83,12 +83,12 @@ Not used, on purpose: meta keywords, FAQ or review markup, hidden text.
    (add new films there). `ogImage` can override the social card image.
 3. **Preview.** `npm run journal`, then open `site/journal/<slug>/index.html` through `npm run dev`.
    While `draft: true` the article is not built, not linked and not in the sitemap or feed.
-4. **Publish.** Set `draft: false`, set `date`, run `npm run upload` and drag the folder into Netlify.
+4. **Publish.** Set `draft: false`, set `date`, commit and push to `main`: Cloudflare deploys it. Then `npm run indexnow -- /journal/<slug>/`.
 
 If something is missing (a photo, alt text, a link to a draft), the build stops and says what.
 
 **Changing an article later:** edit the text and set `updated` to the day. **Never change a slug** once it is
-live. If you must, add a 301 redirect from the old address in `netlify.toml`.
+live. If you must, add a `site/_redirects` file with the line `/journal/old-slug/ /journal/new-slug/ 301`.
 
 ## Telling Google
 

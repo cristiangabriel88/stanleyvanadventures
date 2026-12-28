@@ -1,14 +1,14 @@
 /* Stanley Van Adventures: anonymous visit statistics.
    No cookies, nothing stored on the device, no third parties. One page view is
    kept in memory and sent once, as the visitor leaves or switches away, to
-   /api/hit (netlify/functions/hit.mts). Switching back and leaving again
+   /api/hit (worker/hit.ts). Switching back and leaving again
    resends the same record, which replaces the first.
    It never runs on the author's devices ("Leave out this device" on /stats/),
    in automated browsers, or off the real site. See /privacy/ for the details. */
 (function () {
   "use strict";
   var loc = location;
-  var real = loc.hostname === "stanleyvanadventures.com" || loc.host === "localhost:8888";
+  var real = loc.hostname === "stanleyvanadventures.com" || loc.host === "localhost:8787";
   try { if (localStorage.getItem("sva:mine") === "1") real = false; } catch (e) { /* storage blocked */ }
   if (!real || navigator.webdriver || !navigator.sendBeacon) return;
 

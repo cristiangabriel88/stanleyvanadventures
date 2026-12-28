@@ -1,6 +1,7 @@
 node_modules/
-netlify-upload/
-.netlify/
 .github/modernize/
 .DS_Store
 Thumbs.db
+dist/
+.wrangler/
+.dev.vars

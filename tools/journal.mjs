@@ -9,7 +9,7 @@ import { AUTHOR, FILMS, ID, NAME, SITE, YOUTUBE, card, crumbs, esc, footer, isoD
 const root = join(import.meta.dirname, '..');
 const src = join(root, 'content/journal'), site = join(root, 'site'), out = join(site, 'journal');
 // Pages that are not articles, for the sitemap: bump the date when one of them changes.
-const STATIC = [['/', '2026-12-23'], ['/privacy/', '2026-12-22']];
+const STATIC = [['/', '2026-12-28'], ['/privacy/', '2026-12-28']];
 const INTRO = 'Notes from owning a 1993 Volkswagen T4 campervan with its original Fischer Wohnmobile Piccolo conversion: what broke, what got fixed and what it looked like before and after.';
 
 const media = JSON.parse(readFileSync(join(src, 'media.json'), 'utf8'));
@@ -188,7 +188,7 @@ ${body}${a.updated !== a.date ? `
       '@type': 'BlogPosting', '@id': `${SITE}${path}#article`, headline: a.title, description: a.description, inLanguage: 'en',
       datePublished: isoDate(a.date), dateModified: isoDate(a.updated), url: SITE + path, mainEntityOfPage: SITE + path,
       author: person(), publisher: { '@id': ID.person }, isPartOf: { '@id': ID.blog }, articleSection: a.category,
-      image: [imageObject({ name: a.image, m: hero, alt: a.imageAlt }), ...a.photos.filter((p) => p.name !== a.image).map(imageObject)],
+      image: [imageObject({ name: a.image, m: hero, alt: a.imageAlt }), ...a.photos.filter((p, i, ps) => p.name !== a.image && ps.findIndex((q) => q.name === p.name) === i).map(imageObject)],
     },
     crumbs([['Stanley Van Adventures', '/'], [NAME, '/journal/'], [a.title, path]]),
   ] };

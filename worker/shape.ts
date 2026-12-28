@@ -1,5 +1,5 @@
-// What one page view tells the statistics, shared by netlify/functions/hit.mts (which keeps it) and
-// netlify/functions/stats.mts (which adds them up). Every value comes from a stranger's browser, so each one is
+// What one page view tells the statistics, shared by hit.ts (which keeps it) and
+// stats.ts (which adds them up). Every value comes from a stranger's browser, so each one is
 // checked, trimmed and capped here, and only ever shown as text.
 
 export const MAX_BYTES = 4096;

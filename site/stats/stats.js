@@ -1,5 +1,5 @@
 /* The author's statistics (/stats/): asks for the passphrase, fetches the days from /api/stats
-   (netlify/functions/stats.mts) and shows what they add up to. Every value here started in a stranger's
+   (worker/stats.ts) and shows what they add up to. Every value here started in a stranger's
    browser, so it only ever reaches the page as text. */
 (function () {
   "use strict";

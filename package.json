@@ -4,14 +4,17 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "netlify dev",
+    "dev": "npm run build && wrangler dev",
+    "build": "node tools/journal.mjs && node tools/build.mjs",
     "journal": "node tools/journal.mjs",
     "journal-media": "node tools/journal-media.mjs",
-    "upload": "node tools/journal.mjs && node tools/upload.mjs",
-    "icons": "node tools/icons.mjs"
+    "icons": "node tools/icons.mjs",
+    "indexnow": "node tools/indexnow.mjs"
   },
-  "dependencies": {
-    "@netlify/blobs": "^11.1.13",
-    "@netlify/functions": "^7.0.0"
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=20.11"
   }
 }

@@ -1,0 +1,35 @@
+// stanleyvanadventures.com on Cloudflare Workers (static assets plus a small Worker for the statistics).
+// Cloudflare builds it from GitHub on every push to main: build command "npm run build", deploy command
+// "npx wrangler deploy" (see README). The pages are served from dist/, which npm run build makes from site/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stanleyvanadventures",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "stanleyvanadventures.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // a missing page gets 404.html with a 404 status
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // the Worker only wakes for the statistics; everything else never touches it
+    "run_worker_first": ["/api/*"]
+  },
+  // the visit statistics (made on the first deploy if missing; the tables make themselves)
+  "d1_databases": [
+    { "binding": "DB", "database_name": "stanleyvanadventures-stats" }
+  ],
+  // per visitor address: page views and passphrase tries
+  "ratelimits": [
+    { "name": "HIT_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "STATS_LIMIT", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
+  ],
+  // no request logs: the privacy page promises that addresses are not kept
+  "observability": { "enabled": false }
+}
