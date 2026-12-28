@@ -27,14 +27,16 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
+  // "v" is set when a picture is replaced under the same name (tools/films.mjs), so browsers fetch it again
+  function ver(m) { return m.v ? "?v=" + m.v : ""; }
   function srcset(key, ext) {
     var m = MEDIA[key];
-    return m.widths.map(function (w) { return "media/" + key + "-" + w + "." + ext + " " + w + "w"; }).join(", ");
+    return m.widths.map(function (w) { return "media/" + key + "-" + w + "." + ext + ver(m) + " " + w + "w"; }).join(", ");
   }
   function bestSrc(key, target) {
     var m = MEDIA[key];
     var w = m.widths.filter(function (x) { return x >= target; })[0] || m.widths[m.widths.length - 1];
-    return "media/" + key + "-" + w + ".webp";
+    return "media/" + key + "-" + w + ".webp" + ver(m);
   }
   // A responsive <picture> sitting on the frame's average colour, sized from the manifest.
   function picture(key, alt, opts) {

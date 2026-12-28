@@ -108,7 +108,7 @@ into `site/`. Then add an entry to `site/data/collection.js`; the comment at its
 
 | What | Master file | Notes |
 |---|---|---|
-| Film cover | `stanley-src/films/<videoId>.jpg` | YouTube `maxresdefault.jpg`; letterbox bars are trimmed automatically |
+| Film cover | none: `npm run films` | Downloads every film's current YouTube thumbnail and remakes only the covers that changed (bars trimmed, cache-busted via `v` in `media.js`) |
 | Still frame | `stanley-src/stills/<slug>.jpg` | A full-resolution export of a real frame. Record the second (`t`) it comes from: the caption links to that moment |
 | Colour grade | `stanley-src/grades/<slug>.before.jpg` and `<slug>.after.jpg` | The **same frame**, same resolution: camera original and final grade |
 | Recording | `stanley-src/sounds/<slug>.wav` (or flac/mp3/m4a) | Original field recordings only. Becomes AAC plus waveform peaks |

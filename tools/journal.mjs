@@ -61,10 +61,10 @@ function figure(a, { name, alt, caption }, { inRow = false, pad = '      ' } = {
   const tall = m.h > m.w;
   const sizes = inRow ? '(min-width: 1100px) 42vw, (min-width: 620px) 540px, 100vw' : tall ? '(min-width: 620px) 540px, 100vw' : '(min-width: 1240px) 1120px, 100vw';
   return `${pad}<figure class="j-fig${tall ? ' is-tall' : ''} j-reveal" style="--r: ${(m.w / m.h).toFixed(4)}">
-${pad}  ${picture(name, m, alt, { sizes })}${caption ? `
-${pad}  <figcaption class="label">${inline(caption, a)}</figcaption>` : ''}
+${pad}  ${picture(name, m, alt, { sizes })}
 ${pad}</figure>`;
 }
+// Captions (caption: in the Markdown) are kept in the source but not shown under the photos; pairs show only Before / After.
 // Photographs that follow one another become a gallery on desktop: rows of up to three, as even as they go.
 // On a phone the wrappers step aside and the photographs stack in the text column as before.
 function run(a, figs) {
@@ -84,7 +84,7 @@ function pair(a, lines) {
   return `      <div class="j-pair${tall ? ' is-tall' : ''} j-reveal">
 ${sides.map((s) => { need(s.alt, `${a.file}: photo "${s.name}" has no alt text`); a.photos.push(s); return `        <figure>
           ${picture(s.name, s.m, s.alt, { sizes: '(min-width: 760px) 50vw, 100vw' })}
-          <figcaption class="label"><span class="j-tag">${s.tag === 'before' ? 'Before' : 'After'}</span>${s.caption ? ` ${inline(s.caption, a)}` : ''}</figcaption>
+          <figcaption class="label"><span class="j-tag">${s.tag === 'before' ? 'Before' : 'After'}</span></figcaption>
         </figure>`; }).join('\n')}
       </div>`;
 }
@@ -123,10 +123,10 @@ function films(a) {
   return `<div class="j-films j-reveal">
         <h2 class="j-end-title label">Videos from our adventures</h2>
         <ul class="j-films-list">
-${pick.map((id) => { const f = FILMS[id], m = filmSizes[`films/${id}`]; const w = m.widths[0], h = Math.round((w * m.h) / m.w); return `          <li><a class="j-film" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" data-out="youtube">
+${pick.map((id) => { const f = FILMS[id], m = filmSizes[`films/${id}`]; const w = m.widths[0], h = Math.round((w * m.h) / m.w), v = m.v ? `?v=${m.v}` : ''; return `          <li><a class="j-film" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" data-out="youtube">
             <picture class="j-film-cover">
-              <source type="image/avif" srcset="/media/films/${id}-${w}.avif">
-              <img src="/media/films/${id}-${w}.webp" width="${w}" height="${h}" alt="${esc(f.alt)}" loading="lazy" decoding="async">
+              <source type="image/avif" srcset="/media/films/${id}-${w}.avif${v}">
+              <img src="/media/films/${id}-${w}.webp${v}" width="${w}" height="${h}" alt="${esc(f.alt)}" loading="lazy" decoding="async">
             </picture>
             <span class="j-film-text"><span class="j-film-title">${esc(f.title)}</span><span class="j-film-cta">Watch on YouTube<span class="sr"> (opens in a new tab)</span></span></span>
           </a></li>`; }).join('\n')}

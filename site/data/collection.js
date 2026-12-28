@@ -74,7 +74,7 @@ window.STANLEY = {
       layout: "pair",
       excerpt:
         "A quiet collection of moments from our trips around Eastern Europe: slow mornings under spring oak trees, pour-over coffee brewed on the van’s gas stove, a breakfast wrap made at the fold-out table, and rainy evenings with warm lights glowing inside the van.",
-      alt: "Three frames side by side: the van open under spring oaks, coffee poured into an enamel mug, and the van lit with string lights at dusk.",
+      alt: "Four frames from the film: the van under spring oaks at sunset, hot water poured into an enamel mug, and the van's windows glowing warm in the rain at night.",
     },
     {
       id: "J43SIMfjNrA",

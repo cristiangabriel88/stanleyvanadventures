@@ -6,8 +6,8 @@ slug: 1993-vw-t4-campervan
 author: Cristian Gabriel
 date: 2026-12-23
 updated: 2026-12-23
-image: vw-t4-fischer-piccolo-campervan-side-view
-imageAlt: A turquoise 1993 Volkswagen T4 campervan with a white high roof and pastel dots on its side, parked on a sunlit meadow in front of autumn trees.
+image: vw-t4-campervan-golden-field
+imageAlt: The turquoise 1993 Volkswagen T4 campervan with its white high roof, parked in a wide golden field beside a line of green trees under a soft evening sky.
 category: The van
 order: 1
 related: vw-t4-headliner-wall-lining, vw-t4-automatic-to-manual-gearbox-swap, vw-t4-underbody-rust-treatment

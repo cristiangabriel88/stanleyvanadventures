@@ -9,7 +9,8 @@
     "journal": "node tools/journal.mjs",
     "journal-media": "node tools/journal-media.mjs",
     "icons": "node tools/icons.mjs",
-    "indexnow": "node tools/indexnow.mjs"
+    "indexnow": "node tools/indexnow.mjs",
+    "films": "node tools/films.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

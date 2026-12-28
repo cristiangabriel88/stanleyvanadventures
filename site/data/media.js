@@ -36,10 +36,10 @@ window.STANLEY_MEDIA = {
   "stills/window-latch": {"w":3840,"h":2160,"widths":[640,1280,1920,2560],"color":"#909789"},
   "stills/windshield-rain": {"w":1920,"h":1080,"widths":[640,1280,1920],"color":"#626b5a"},
   "stills/winter-road": {"w":1920,"h":1080,"widths":[640,1280,1920],"color":"#6f8785"},
-  "films/J43SIMfjNrA": {"w":1278,"h":720,"widths":[640,1278],"color":"#474340"},
-  "films/JTU-soBqmpM": {"w":1280,"h":720,"widths":[640,1280],"color":"#373130"},
-  "films/LjLJCSKy_eI": {"w":1280,"h":707,"widths":[640,1280],"color":"#29211b"},
-  "films/MDwFxk2AR1I": {"w":1280,"h":702,"widths":[640,1280],"color":"#313e46"},
-  "films/Ppk-g0KiSME": {"w":1280,"h":715,"widths":[640,1280],"color":"#564a36"},
-  "films/g_LZWd7obWw": {"w":1280,"h":720,"widths":[640,1280],"color":"#422734"}
+  "films/J43SIMfjNrA": {"w":1278,"h":720,"widths":[640,1278],"color":"#474340","yt":"18a842efe65c"},
+  "films/JTU-soBqmpM": {"w":1280,"h":720,"widths":[640,1280],"color":"#373130","yt":"0a31798256b9"},
+  "films/LjLJCSKy_eI": {"w":1280,"h":707,"widths":[640,1280],"color":"#29211b","yt":"38158383b440"},
+  "films/MDwFxk2AR1I": {"w":1280,"h":702,"widths":[640,1280],"color":"#313e46","yt":"c811b5bb5f73"},
+  "films/Ppk-g0KiSME": {"w":1280,"h":720,"widths":[640,1280],"color":"#42311d","v":"b6e2bdf4","yt":"b6e2bdf4cf76"},
+  "films/g_LZWd7obWw": {"w":1280,"h":720,"widths":[640,1280],"color":"#422734","yt":"9ffc6ee4d994"}
 };
