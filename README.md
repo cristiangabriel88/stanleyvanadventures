@@ -24,6 +24,7 @@ worker/                  the Worker: index.ts routes /api/*, hit.ts (receives vi
 wrangler.jsonc           Cloudflare config: domain, static assets, D1 database, rate limits
 content/journal/         journal articles (Markdown) and the photo list
 tools/journal*.mjs       build the journal pages, feed, sitemap and photos (docs/journal.md)
+tools/pack-the-van/      drawing previews for the game (not published)
 tools/build.mjs          makes dist/: site/ with versioned CSS/JS links
 tools/indexnow.mjs       tells Bing and DuckDuckGo that pages changed
 tools/icons.mjs          channel avatar -> favicon set (needs ffmpeg)

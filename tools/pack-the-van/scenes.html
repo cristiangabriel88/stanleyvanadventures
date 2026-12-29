@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>scenes</title>
+<body><style>body{margin:0;background:#222;display:grid;grid-template-columns:1fr 1fr;gap:4px}canvas{image-rendering:pixelated;display:block;width:100%}</style>
+<script src="../../site/pack-the-van/js/pix.js"></script><script src="../../site/pack-the-van/js/sprites-items.js"></script><script src="../../site/pack-the-van/js/van.js"></script><script src="../../site/pack-the-van/js/scenery.js"></script>
+<script>
+const V=PTV.VAN; V.build(); const q=new URLSearchParams(location.search); const list=(q.get('s')||'title,field,lake,forest,ridge,snow,sea').split(','); const ts=(q.get('t')||'0.15,1').split(',').map(Number);
+for(const id of list) for(const t of ts){ const c=document.createElement('canvas'); c.width=960;c.height=420; document.body.appendChild(c); const g=c.getContext('2d'); const cam={x:-96,y:-10,w:960,h:420}; const buf=PTV.mk(960,420); const s=PTV.SC.get(id);
+ const L=PTV.SC.drawBack(g,s,t,12.3,cam,buf); g.save(); g.translate(-cam.x,-cam.y); g.drawImage(id==='title'?V.exterior:V.back,0,0); if(id!=='title'){V.drawCurtains(g,0,false,0); V.drawLid(g,V.comp('lid'),0); for(const k of V.comps) if(k.type!=='lid') V.drawFront(g,k,0);} g.restore(); PTV.SC.drawFront(g,s,t,12.3,cam,buf,L); }
+</script>

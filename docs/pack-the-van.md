@@ -13,6 +13,9 @@ To try a change, run `npm run dev` and open http://localhost:8787/pack-the-van/.
 `npm run build` adds a version to its CSS and JS links, so browsers fetch changed files by themselves.
 Progress is kept in the player's browser (the privacy page mentions it). `og.jpg` is the link preview picture.
 
+`tools/pack-the-van/` has three preview pages for drawing: `sheet.html` (every object), `van.html` and
+`scenes.html`. Open them straight from the folder. They are not published.
+
 ## What is where
 
     index.html            page shell

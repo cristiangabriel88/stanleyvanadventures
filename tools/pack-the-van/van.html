@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>van</title>
+<style>body{margin:0;background:#222}canvas{image-rendering:pixelated;display:block;width:1536px}</style>
+<canvas id="c" width="768" height="1200"></canvas>
+<script src="../../site/pack-the-van/js/pix.js"></script><script src="../../site/pack-the-van/js/sprites-items.js"></script><script src="../../site/pack-the-van/js/van.js"></script>
+<script>
+const V=PTV.VAN; V.build(); const g=document.getElementById('c').getContext('2d');
+function scene(oy,open,dec){ g.save(); g.translate(0,oy); g.fillStyle='#9fd3e6'; g.fillRect(0,0,768,400); g.fillStyle='#7fb069'; g.fillRect(0,300,768,100);
+ if(open===2){ g.drawImage(V.exterior,0,0); g.restore(); return; }
+ g.drawImage(V.back,0,0); V.drawCurtains(g,0,dec,0);
+ if(dec) for(const k of ['garland','pothos','ferns','rug','bunting','daisy']) V.drawDecor(g,k,0,true);
+ V.drawLid(g,V.comp('lid'),open);
+ for(const c of V.comps) if(c.type!=='lid') V.drawFront(g,c,open);
+ if(dec) V.drawDecor(g,'lights',0,true);
+ g.restore(); }
+scene(0,0,false); scene(400,1,true); scene(800,2);
+</script>

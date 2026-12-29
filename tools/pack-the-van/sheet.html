@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>sprite sheet</title>
+<style>body{margin:0;background:#cfa56a}canvas{image-rendering:pixelated;display:block}</style>
+<canvas id="c"></canvas>
+<script src="../../site/pack-the-van/js/pix.js"></script><script src="../../site/pack-the-van/js/sprites-items.js"></script>
+<script>
+const names=PTV.spriteNames(); const S=5, cw=52, ch=92, cols=16;
+const rows=Math.ceil(names.length/cols); const c=document.getElementById('c');
+c.width=cols*cw*S/ (S/ S); c.width=cols*cw; c.height=rows*ch; c.style.width=c.width*2+'px';
+const g=c.getContext('2d'); g.fillStyle='#e3b871'; g.fillRect(0,0,c.width,c.height);
+names.forEach((n,i)=>{const s=PTV.spr(n); const x=(i%cols)*cw, y=Math.floor(i/cols)*ch; g.fillStyle=(i+Math.floor(i/cols))%2?'#d9aa62':'#e3b871'; g.fillRect(x,y,cw,ch); g.drawImage(s,x+Math.floor((cw-s.width)/2),y+ch-4-s.height);});
+document.title='ready';
+</script>
