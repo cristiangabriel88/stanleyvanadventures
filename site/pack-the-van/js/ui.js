@@ -78,6 +78,7 @@
     for (const [x, yy, s, c] of d) { p.e(t.width + 8 + x, yy, s + 2, s + 2, "ink"); p.e(t.width + 9 + x, yy + 1, s, s, c); }
     return p.c;
   }
+  UI.logo = logo;
 
   /* ---------- screens ---------- */
   let screen = "title";

@@ -6,15 +6,17 @@ each of them a place in the van. Six adventures, Free Packing, keepsakes to
 unlock and an album of finished interiors.
 
 It lives in `site/pack-the-van/` and is served at `/pack-the-van/`. The home page links to
-it in the travelling studio section, under Stan's Journal. It has no image or sound files and
-downloads nothing from other sites.
+it in the travelling studio section, under Stan's Journal. The art is drawn in code. The only
+media are four weather recordings and the link preview, and nothing comes from other sites.
 
 To try a change, run `npm run dev` and open http://localhost:8787/pack-the-van/.
 `npm run build` adds a version to its CSS and JS links, so browsers fetch changed files by themselves.
-Progress is kept in the player's browser (the privacy page mentions it). `og.jpg` is the link preview picture.
+Progress is kept in the player's browser (the privacy page mentions it). `share-meadow.jpg` is the link
+preview picture, drawn by `tools/pack-the-van/share.html`. Give a new one a new file name: WhatsApp and
+others remember the old picture.
 
-`tools/pack-the-van/` has three preview pages for drawing: `sheet.html` (every object), `van.html` and
-`scenes.html`. Open them straight from the folder. They are not published.
+`tools/pack-the-van/` has preview pages for drawing: `sheet.html` (every object), `van.html`,
+`scenes.html` and `share.html`. Open them straight from the folder. They are not published.
 
 ## What is where
 
@@ -27,14 +29,14 @@ Progress is kept in the player's browser (the privacy page mentions it). `og.jpg
     js/scenery.js         the seven places, skies, weather
     js/data.js            objects, adventures, challenges, achievements
     js/store.js           save data (localStorage key `pack-the-van.v1`)
-    js/audio.js           sound effects and ambience, generated with WebAudio
+    js/audio.js           sound effects (generated with WebAudio) and weather
+    sounds/               real recordings of rain, wind and sea
     js/combo.js           scoring, streaks and the multiplier animations
     js/game.js            rules, placement, input, camera, drawing
     js/ui.js              title, menus, tray, results, collection
     js/main.js            start-up
 
-All artwork is drawn by the code at start-up, so there are no image files.
-Sounds are synthesised in the browser, so there are no audio files either.
+All artwork in the game is drawn by the code at start-up, so it has no image files.
 
 ## Changing things
 
@@ -70,3 +72,13 @@ Packing has no wrong places, so it is not scored.
 
 Typeface: DotGothic16 by Fontworks Inc., SIL Open Font License 1.1
 (see `fonts/OFL.txt`).
+
+Rain, wind and sea: recorded by Joseph Sardin, [BigSoundBank.com](https://bigsoundbank.com/licenses.html),
+CC0 (public domain, no credit required). Trimmed, levelled and filtered:
+
+| File | Recordings |
+|---|---|
+| `rain.mp3` | Rain on car roof (1293) and Summer Rain on Terrace (1019) |
+| `wind-grass.mp3` | Wind in Tall Grass (0908) |
+| `wind-open.mp3` | Wind in shrub (0907) |
+| `sea.mp3` | Small Waves Facing the Ocean (1046) |

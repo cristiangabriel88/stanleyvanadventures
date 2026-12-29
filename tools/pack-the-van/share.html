@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>share picture</title>
+<!-- Draws the picture WhatsApp and others show for the game's link: 1200 x 630.
+     Save the canvas as site/pack-the-van/<name>.jpg and point og:image in index.html at it.
+     Give a changed picture a new file name, because the apps remember the old one. -->
+<link rel="stylesheet" href="../../site/pack-the-van/css/game.css">
+<style>body { margin: 0; background: #222; display: block; overflow: auto; } canvas { display: block; }</style>
+<canvas id="c" width="1200" height="630"></canvas>
+<script src="../../site/pack-the-van/js/pix.js"></script><script src="../../site/pack-the-van/js/sprites-items.js"></script><script src="../../site/pack-the-van/js/van.js"></script>
+<script src="../../site/pack-the-van/js/scenery.js"></script><script src="../../site/pack-the-van/js/data.js"></script><script src="../../site/pack-the-van/js/store.js"></script><script src="../../site/pack-the-van/js/ui.js"></script>
+<script>
+document.fonts.load("16px DotGothic16").then(() => {
+  const V = PTV.VAN, D = PTV.SC.paint, W = 600, H = 315, G0 = 252; /* scenery pixels are 2 x 2; G0 is where the wheels stand */
+  V.build();
+  const p = new PTV.Pix(W, H), r = PTV.rng(12);
+  /* sky */
+  for (let y = 0; y < 180; y++) { const u = y / 180; p.r(0, y, W, 1, PTV.mix(PTV.mix("#5aa7dc", "#a9dbea", Math.min(1, u * 1.5)), "#f3f0cf", Math.max(0, u * 1.7 - 0.75))); }
+  p.e(478, 38, 34, 34, "#fdf3b8"); p.e(482, 42, 26, 26, "#fffbe2");
+  const cloud = (x, y, s) => { for (const [a, b, w, h] of [[0, 8, 30, 12], [14, 0, 30, 20], [34, 5, 34, 15], [8, 12, 56, 9]]) p.e(x + a * s, y + b * s, w * s, h * s, "#ffffff"); p.di(x + 8 * s, y + 17 * s, 52 * s, 3, "#cfe6ee"); };
+  cloud(40, 74, 1.1); cloud(452, 88, 0.8); cloud(536, 54, 1); cloud(-26, 26, 0.9);
+  /* far hills, church village, forests */
+  D.ridge(p, 142, 26, "#9cc3cf", 13, 0.06); D.ridge(p, 156, 16, "#7fb39f", 3, 0.1); D.ridge(p, 168, 10, "#62a07a", 9, 0.12);
+  for (let i = 0; i < 74; i++) D.pine(p, i * 8.4 + (i % 3) * 2, 178 + (i % 4), 17 + ((i * 7) % 11), ["#3c7a5c", "#4f9069"]);
+  p.r(0, 178, W, 140, "#7dba58");
+  D.church(p, 424, 184); for (let i = 0; i < 6; i++) { const x = 450 + i * 10, y = 180 + (i % 2) * 3; p.r(x, y, 7, 5, i % 2 ? "g7" : "c3"); p.poly([[x - 1, y], [x + 3.5, y - 5], [x + 8, y]], "r2"); }
+  for (let i = 0; i < 11; i++) D.oak(p, i * 15 - 6, 190 + (i % 3) * 2, 20 + (i % 4) * 4, ["n1", "n2", "n3"], i + 5);
+  for (let i = 0; i < 6; i++) D.oak(p, 536 + i * 14, 190 + (i % 3), 20 + (i % 3) * 5, ["n1", "n2", "n3"], i + 60);
+  /* a little lake that catches the sky */
+  p.e(322, 184, 170, 18, "#4f8f4a"); p.e(326, 185, 162, 15, "#7cc4dc"); p.e(340, 187, 120, 8, "#a5dbe8");
+  for (let i = 0; i < 16; i++) p.h(338 + r.int(0, 128), 188 + r.int(0, 9), r.int(4, 14), "#dff4f2");
+  /* meadow in bands, lighter far away */
+  D.ridge(p, 206, 4, "#6fb04f", 21, 0.2); D.ridge(p, 224, 4, "#61a247", 5, 0.2);
+  D.speck(p, 182, 206, ["#93cb68", "#6aa84a"], 500, 4, 7); D.speck(p, 206, 312, ["#7cbd58", "#4f8c3c", "#8fca62"], 1500, 6, 6);
+  for (const [x, y, f] of [[176, 203], [194, 208, 1], [160, 212], [404, 210, 1], [420, 215], [186, 218]]) D.sheep(p, x, y, f);
+  D.pine(p, 118, 226, 62, ["#20513c", "#2f6d4c"]); D.pine(p, 140, 222, 46, ["#286046", "#3a7a56"]); D.pine(p, 98, 230, 76, ["#1b4634", "#286044"]);
+  const birch = (x, y, h, k) => { p.r(x, y - h, 3, h, "g7"); p.v(x + 2, y - h, h, "g5"); for (let i = 0; i < h / 5; i++) p.h(x + r.int(0, 1), y - r.int(3, h - 3), 2, "g1");
+    for (const [a, b, w, c] of [[-13, 2, 18, "n2"], [0, -2, 18, "n2"], [-8, -12, 20, "n2"], [-11, 0, 13, "n3"], [2, -4, 12, "n3"], [-6, -11, 14, "n3"], [-3, -10, 7, "n4"], [-9, 2, 6, "n4"]]) p.e(x + a * k, y - h + b * k, w * k, w * 0.8 * k, c); };
+  birch(468, 240, 50, 1.1); birch(488, 233, 38, 0.9); birch(452, 230, 32, 0.8);
+  /* grass, more of it closer */
+  const grass = (y0, y1, n, len) => { for (let i = 0; i < n; i++) { const x = r.int(0, W), y = r.int(y0, y1), l = r.int(2, len); p.v(x, y - l, l, ["#9ad467", "#4a8438", "#6fb04f", "#b9e27c"][r.int(0, 3)]); } };
+  grass(212, 250, 900, 4);
+  /* Stanley's shadow */
+  p.e(208, G0 - 4, 184, 7, "#3f7434");
+  const flower = (x, y, c, big) => { p.v(x, y, big ? 5 : 3, "#3f7434"); p.r(x - 1, y - 1, 3, 1, c); p.r(x, y - 2, 1, 3, c); if (big) { p.r(x - 1, y - 2, 3, 3, c); p.p(x - 2, y - 1, c); p.p(x + 2, y - 1, c); p.p(x, y - 3, c); p.p(x, y + 1, c); } p.p(x, y - 1, "#f9dc6e"); };
+  const petals = ["#fbfaf2", "#f6aec6", "#e07aa4", "#fbfaf2", "#d3c7f5", "#f39a7e"];
+  for (let i = 0; i < 90; i++) flower(r.int(0, W), r.int(214, 246), petals[r.int(0, 5)]);
+
+  const c = document.getElementById("c"), g = c.getContext("2d");
+  g.imageSmoothingEnabled = false; g.drawImage(p.c, 0, 0, 1200, 630);
+  /* the van and his things, at half size */
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  const K = 0.5, vx = 600 - 384 * K, vy = G0 * 2 - 366 * K;
+  g.drawImage(V.exterior, vx, vy, V.exterior.width * K, V.exterior.height * K);
+  g.imageSmoothingEnabled = false;
+
+  /* in front of the wheels: grass, flowers and the two big trees */
+  p.c.getContext("2d").clearRect(0, 0, W, H);
+  D.oak(p, 34, 264, 84, ["n1", "n2", "n3"], 41); D.oak(p, 574, 262, 74, ["n1", "n2", "n3"], 43);
+  D.ridge(p, G0 + 6, 2, "#559740", 7, 0.3); D.speck(p, G0 + 8, H, ["#6cae4c", "#447f35", "#80c058"], 700, 16, 6);
+  grass(G0 + 3, H + 4, 1500, 7);
+  for (let i = 0; i < 80; i++) { const y = r.int(G0 + 8, H - 4); flower(r.int(0, W), y, petals[r.int(0, 5)], y > 276); }
+  D.rock(p, 118, 284, 30, 14, ["g2", "g4", "g5"], 5); D.rock(p, 470, 292, 24, 11, ["g2", "g4", "g5"], 8);
+  g.drawImage(p.c, 0, 0, 1200, 630);
+
+  /* a small camp in the grass, closer to us, with things from the game */
+  const f = new PTV.Pix(40, 30);
+  f.e(3, 22, 34, 7, "#3b5a2c"); for (const [x, y] of [[3, 23], [9, 25], [16, 26], [23, 25], [30, 23]]) { f.e(x, y - 1, 7, 5, "g2"); f.e(x, y - 1, 6, 3, "g4"); }
+  f.poly([[8, 25], [28, 19], [30, 22], [10, 27]], "k2"); f.poly([[32, 25], [12, 19], [10, 22], [30, 27]], "k3");
+  f.poly([[11, 22], [13, 13], [16, 15], [20, 2], [24, 13], [27, 11], [29, 22]], "o2"); f.poly([[14, 22], [16, 16], [20, 8], [24, 17], [26, 22]], "o3"); f.poly([[17, 22], [20, 14], [23, 22]], "y4");
+  g.imageSmoothingEnabled = false;
+  const at = (img, x, y) => { g.fillStyle = "#3f7434"; g.fillRect(x + 2, y - 2, img.width * 2 - 4, 4); g.drawImage(img, x, y - img.height * 2, img.width * 2, img.height * 2); };
+  at(f.c, 806, 588); at(PTV.spr("kettle"), 760, 580); at(PTV.spr("lantern"), 896, 582); at(PTV.spr("mug_enamel"), 732, 590);
+  at(PTV.spr("ukulele"), 268, 566); at(PTV.spr("boots"), 306, 578); at(PTV.spr("teddy"), 220, 574);
+  p.c.getContext("2d").clearRect(0, 0, W, H); for (let i = 0; i < 70; i++) { const left = i & 1, x = left ? r.int(108, 172) : r.int(362, 462), y = r.int(288, 298); p.v(x, y - 3, r.int(2, 4), ["#9ad467", "#6fb04f"][r.int(0, 1)]); }
+  g.drawImage(p.c, 0, 0, 1200, 630);
+
+  /* birds, then the name */
+  g.fillStyle = "#3d2c3e"; for (const [x, y] of [[250, 236], [286, 222], [318, 240], [866, 196], [900, 206]]) { g.fillRect(x, y, 6, 2); g.fillRect(x + 6, y + 2, 4, 2); g.fillRect(x + 10, y, 6, 2); }
+  const l = PTV.ui.logo(), lc = l.c || l, s = Math.max(1, Math.floor(640 / lc.width));
+  g.drawImage(lc, Math.round(600 - (lc.width * s) / 2), 34, lc.width * s, lc.height * s);
+  document.title = "ready " + lc.width + "x" + lc.height;
+});
+</script>

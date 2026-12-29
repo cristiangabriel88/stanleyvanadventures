@@ -81,6 +81,8 @@
   }
   function shadowUnderVan(p, c) { p.g.fillStyle = c; for (let i = 0; i < 4; i++) p.g.fillRect(52 - i * 6, 362 + i, 676 + i * 12, 1); for (let i = 0; i < 4; i++) p.g.fillRect(34 + i * 8, 366 + i, 712 - i * 16, 1); }
 
+  SC.paint = { ridge, oak, pine, birch, tufts, speck, rock, haystack, sheep, church }; /* also used by tools/pack-the-van/share.html */
+
   /* ---------- the scenes ---------- */
   const scenes = {};
   SC.scenes = scenes;
