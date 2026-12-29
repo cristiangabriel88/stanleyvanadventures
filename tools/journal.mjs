@@ -9,7 +9,7 @@ import { AUTHOR, FILMS, ID, NAME, SITE, YOUTUBE, card, crumbs, esc, footer, isoD
 const root = join(import.meta.dirname, '..');
 const src = join(root, 'content/journal'), site = join(root, 'site'), out = join(site, 'journal');
 // Pages that are not articles, for the sitemap: bump the date when one of them changes.
-const STATIC = [['/', '2026-12-28'], ['/privacy/', '2026-12-28']];
+const STATIC = [['/', '2026-12-29'], ['/pack-the-van/', '2026-12-29'], ['/privacy/', '2026-12-29']];
 const INTRO = 'Notes from owning a 1993 Volkswagen T4 campervan with its original Fischer Wohnmobile Piccolo conversion: what broke, what got fixed and what it looked like before and after.';
 
 const media = JSON.parse(readFileSync(join(src, 'media.json'), 'utf8'));

@@ -9,6 +9,7 @@ site/                    everything that is served (npm run build copies it to d
   index.html             the page: text, hero, dialogs, SEO, JSON-LD
   404.html               "This road doesn't go anywhere." (served for any missing page)
   privacy/               privacy page (GDPR)
+  pack-the-van/          the game, Pack the Van (docs/pack-the-van.md)
   stats/                 the private statistics page (passphrase)
   css/ js/ fonts/        stanley.css, stanley.js (the page), hit.js (the statistics beacon)
   data/collection.js     THE CONFIG: films, stills, grades, sounds, kit (edit this)

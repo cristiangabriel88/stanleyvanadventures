@@ -12,7 +12,7 @@ cpSync(site, out, { recursive: true });
 
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const hashes = new Map();
-for (const dir of ['css', 'js', 'data', 'stats']) for (const f of walk(join(out, dir)).filter((f) => /\.(css|js)$/.test(f))) {
+for (const dir of ['css', 'js', 'data', 'stats', 'pack-the-van']) for (const f of walk(join(out, dir)).filter((f) => /\.(css|js)$/.test(f))) {
   hashes.set(relative(out, f).replace(/\\/g, '/'), createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 10));
 }
 // src="js/stanley.js", href="/css/stanley.css" and the like, relative or from the root
@@ -26,7 +26,7 @@ for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
 // /stats/ keeps its no-store rule: its links are versioned too, but it gets no long cache.
 appendFileSync(join(out, '_headers'), `
 # ---------- added by tools/build.mjs: CSS and JS links carry ?v=<hash>, so they can be kept for a year ----------
-${['css', 'js', 'data'].map((d) => `/${d}/*
+${['css', 'js', 'data', 'pack-the-van/css', 'pack-the-van/js'].map((d) => `/${d}/*
   Cache-Control: public, max-age=31536000, immutable`).join('\n')}
 `);
 
